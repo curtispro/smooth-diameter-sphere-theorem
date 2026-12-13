@@ -1,6 +1,6 @@
 import Formal.BandLimit
 
-/- A uniform scale threshold for all 1 < k < 2, including the first
+/- A uniform scale threshold for all 1 < k ≤ 2, including the first
    few terms of any prescribed sequence. Follows the comparison in
    BandLimit.eventually_fits, with k controlled by an interval. -/
 noncomputable section
@@ -10,7 +10,7 @@ open Blend Sine
 set_option maxHeartbeats 1200000
 
 theorem referee_band {c T : ℝ} (hc : 0 < c) (hc' : c < 1) (hT : 0 < T) :
-    ∃ d : ℝ, 0 < d ∧ ∀ k a : ℝ, 1 < k → k < 2 → 0 < a → a < d →
+    ∃ d : ℝ, 0 < d ∧ ∀ k a : ℝ, 1 < k → k ≤ 2 → 0 < a → a < d →
         Fits c k a T (π/16) 1 := by
   have hγ : 0 < π/16 := by positivity
   have hs := sin_pos_of_pos_of_lt_pi hγ (by linarith [pi_pos])
@@ -30,7 +30,7 @@ theorem referee_band {c T : ℝ} (hc : 0 < c) (hc' : c < 1) (hT : 0 < T) :
     apply (lt_div_iff₀ (mul_pos hk₁ ha)).mpr
     calc
       _ ≤ max T M * (2 * a) :=
-        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hk2.le ha.le) mx.le
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hk2 ha.le) mx.le
       _ = a * (2 * max T M) := by ring
       _ < sin (π/16) := (lt_div_iff₀ (by positivity : 0 < 2 * max T M)).mp hd
       _ ≤ sin θ := band_sin hγ hθ

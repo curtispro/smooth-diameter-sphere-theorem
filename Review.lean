@@ -4,7 +4,7 @@ import RefereeConclusion
 # What to read before opening the proofs
 
 Curtis Pro, Almost maximal diameter and smooth stability in dimension seven.
-These commands report existing statements and definitions. They add no axioms.
+These checks report the main statements and verify the explicit radius formula.
 Compare the printed statements with Appendix B and the source links in README.md.
 -/
 
@@ -33,6 +33,16 @@ Compare the printed statements with Appendix B and the source links in README.md
 #print axioms Diameter.Paper.original_powers
 #print Diameter.Paper.linkBound
 #check Diameter.Paper.linkBound_range
+
+-- The endpoint displayed in the paper, including the factor 1/4.
+example {t : ℝ} (ht : 0 < t) (α : ℝ) :
+    Diameter.Paper.linkBound t α =
+      Real.exp (-(1 / α)) / (4 * (1 + t ^ 2) ^ (1 / 4 : ℝ)) := by
+  rw [Diameter.Paper.linkBound, CapProfile.f, CapProfile.finish, Real.exp_neg]
+  have hp : 0 < (1 + t ^ 2) ^ (1 / 4 : ℝ) := by positivity
+  have he := Real.exp_pos (1 / α)
+  field_simp
+
 #check Diameter.Paper.simultaneous_small_links
 #check Diameter.Paper.finite_small_links
 #print axioms Diameter.Paper.finite_small_links

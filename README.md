@@ -29,11 +29,12 @@ The following theorem names are in `Diameter.Paper`.
 
 The [radius threshold](RefereeAssembly.lean#L64) is
 `c* = f(t₀) / (4T)`, where `T = t₀ exp(1/α)`. The proof of
-[simultaneous_small_links](RefereeAssembly.lean#L83) keeps the same starting point and rate throughout the interval 0 < c ≤ c* < 1/4. Each subsequent scale can be taken arbitrarily small. [refereed_prescription](RefereeAssembly.lean#L230) retains the earlier one-radius conclusion as a corollary.
+[simultaneous_small_links](RefereeAssembly.lean#L83) keeps the same starting point and rate throughout the interval 0 < c ≤ c* < 1/4. Each subsequent scale can be taken arbitrarily small. The [formula check](Review.lean#L37) verifies the equivalent endpoint
+`exp(−1/α) / (4(1+t₀²)^(1/4))`. The [uniform band comparison](RefereeBand.lean#L12) includes the endpoint k = 2. Theorem B uses 1 < k < 2, corresponding to π/2 < D < π. [refereed_prescription](RefereeAssembly.lean#L230) retains the earlier one-radius conclusion as a corollary.
 
 ## Requested mathematical checks
 
-1. **Which two disks are glued?** Compare the [quaternionic formula](Formal/Blakers.lean#L24), [action](Formal/Blakers.lean#L159), [attaching map](Formal/Blakers.lean#L184) and [original_formula](Formal/OriginalMark.lean#L22) with Durán, Püttmann and Rigas, [An infinite family of Gromoll–Meyer spheres](https://arxiv.org/abs/math/0610349), §4, proof of Theorem 1. Inspect [the seam and collar](Formal/SuspensionAttaching.lean#L14), [the two charts](Formal/MarkedDouble.lean#L225) and [the identity double](RefereeIdentity.lean#L260). Are the action, overlap and smooth structures the intended ones?
+1. **Which two disks are glued?** Compare the [quaternionic formula](Formal/Blakers.lean#L24), [action](Formal/Blakers.lean#L159), [attaching map](Formal/Blakers.lean#L184) and [original_formula](Formal/OriginalMark.lean#L22) with [Durán’s original construction](https://doi.org/10.1023/A:1013163427655) and the convention for the powers in Durán, Püttmann and Rigas, [An infinite family of Gromoll–Meyer spheres](https://arxiv.org/abs/math/0610349), §4, proof of Theorem 1. Inspect [the seam and collar](Formal/SuspensionAttaching.lean#L14), [the two charts](Formal/MarkedDouble.lean#L225) and [the identity double](RefereeIdentity.lean#L260). Are the action, overlap and smooth structures the intended ones?
 2. **Which planes satisfy the bound?** Check [Angular](Formal/MarkedDouble.lean#L462), [Positive](Formal/AngularKoszul.lean#L50) and [frame existence](Formal/AngularFrame.lean#L66). On the double, follow [AllIndependent](Formal/AngularIndependent.lean#L24) through [sectionAt](Formal/AngularCoordinates.lean#L67), [the connection](Formal/QuotCheckMetric.lean#L42), [curvature](Formal/QuotCheck.lean#L32) and [the Gram denominator](Formal/QuotCheckMetric.lean#L186). These project definitions use local coordinates. Check the sign and the strict bound for every independent pair.
 3. **Which metric gives the diameter?** [Intrinsic](Formal/AngularConclusion.lean#L216) asserts a diameter equality. [ExplicitDisk.intrinsic](Formal/ExplicitDisk.lean#L316) relates its distance to the [Riemannian metric](Formal/ExplicitDisk.lean#L259) that enters the curvature calculation.
 4. **What converges?** Inspect [Certified](Formal/AngularFamily.lean#L64), [the measure](Formal/AngularHausdorff.lean#L19), [polar costs](Formal/SuspensionCost.lean#L41), [length_formula](Formal/CommonSuspension.lean#L52) and [alternation](RefereeAlternation.lean#L60). The formal lower bound is for Hausdorff measure. The paper separately discusses Riemannian volume, the round-link suspension interpretation, Alexandrov curvature and the singular points.
@@ -42,7 +43,7 @@ The classification by 28 oriented classes and 15 unoriented types uses the liter
 
 ## Reproduce the checks
 
-See the [clean build record](Checks/clean-build.txt), [GitHub Actions runs](https://github.com/curtispro/smooth-diameter-sphere-theorem/actions/workflows/verify.yml) and [Appendix A instructions](Checks/README.md). The two symbolic calculations and 128 seeded tests run separately from Lean. The workflow also checks the source hashes and regenerates the guide.
+See the [clean build record for the interval theorem](Checks/clean-build.txt), its [successful GitHub run](https://github.com/curtispro/smooth-diameter-sphere-theorem/actions/runs/49121370064), [all GitHub Actions runs](https://github.com/curtispro/smooth-diameter-sphere-theorem/actions/workflows/verify.yml) and [Appendix A instructions](Checks/README.md). The two symbolic calculations and 128 seeded tests run separately from Lean. The workflow also checks the source hashes and regenerates the guide.
 
 Use a clean checkout with [elan](https://lean-lang.org/install/), Git, Bash and access to the dependency repositories. Start in the directory containing `lakefile.toml`. The included manifest fixes Mathlib at `f897ebcf72cd16f89ab4577d0c826cd14afaafc7` and records its transitive dependencies. Leave the manifest in place to reproduce this revision.
 
@@ -64,7 +65,7 @@ An alternative for Unix systems with Python 3 is `lake env python3 verify_and_re
 
 - [Audit.lean](Audit.lean) checks the core and [ReviewAudit.lean](ReviewAudit.lean) checks the six supplementary modules. The expected axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`. See [Validating a Lean Proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/).
 - The reference replay checks 6,223 distinct declarations, including 4,623 theorem declarations. Among the 6,239 records are 15 duplicates with matching types and values and one unsafe compiler helper outside logical replay. The recursive definition itself is checked.
-- The [kernel replay](KernelReplay-output.txt) and [review output](Review-output.txt) were generated after compiling the project from source. Only external dependencies were taken from cache. The replay checks the presence of the strengthened conclusions and rejects additional unsafe or partial declarations.
+- Compare the [kernel replay](KernelReplay-output.txt) and [sample statements](Review-output.txt) with fresh output from the commands above. Only external dependencies may be taken from cache. The replay requires 244 distinct module names. It checks the presence of the band comparison, the fixed-radius isometry and the strengthened conclusions, and rejects additional unsafe or partial declarations. The closed-form identity in `Review.lean` is an example checked during compilation, outside the replay inventory.
 
 ## Reporting a problem
 
@@ -74,6 +75,6 @@ Identify the commit or release, link to the exact declaration, state the intende
 
 The original draft has TeX SHA-256 `3a5ee0ad17e1b5cc1b8e9baf36f4423a2fddd1dccd5ead6858538e0705910211`. The subsequent draft, before the interval of radii was added, has TeX SHA-256 `a089b777867efd01eeb62e9c38ee8da381ab26dd4d409b48bf348ebb9dc4b707`.
 
-The December 13 manuscript with the strengthened Theorem B cites [proof commit `d672f21866e2`](https://github.com/curtispro/smooth-diameter-sphere-theorem/tree/d672f21866e2bdf274cd2e610c21aaeec4fe4c18). Its TeX SHA-256 is `9a0ceee8894c97dbe10f13417b9cf89c05ec38a2fb7e290197122a6ae8be03b4` (UTF-8, LF line endings, including the final newline). This documentation update records the digest after inserting the citation. The Lean sources and verification outputs are identical to those at the cited revision.
+[The interval theorem](https://github.com/curtispro/smooth-diameter-sphere-theorem/tree/d672f21866e2bdf274cd2e610c21aaeec4fe4c18) introduced the uniform choice of radius and measure bound. The archived clean build in `Checks/clean-build.txt` covers that revision. The current verification additionally checks the explicit formula for the threshold and extends the comparison lemma to k = 2.
 
 OpenAI's ChatGPT assisted in developing the manuscript, Lean formalization and symbolic calculations. The six files whose names start with `Referee` contain supplementary formal arguments. Their historical names imply no external endorsement.

@@ -8,7 +8,7 @@ def isLocalProof (n : Name) : Bool :=
 def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
   let mods := args.toArray.map String.toName
-  unless mods.size == 244 && mods.all isLocalProof do
+  unless mods.size == 244 && mods.toList.eraseDups.length == 244 && mods.all isLocalProof do
     throw <| IO.userError "Expected the 244 named proof modules"
   let mut inputs : Std.HashMap Name ConstantInfo := {}
   let mut parts : Array (Name × ModuleData) := #[]
@@ -80,6 +80,8 @@ def main (args : List String) : IO Unit := do
   unless count == 6239 && helpers == 1 && inputs.size == 6223 && thms == 4623 &&
       inputs.contains `Diameter.Paper.both_of_exoticDPR &&
       inputs.contains `Diameter.Paper.linkBound_range &&
+      inputs.contains `Diameter.BandLimit.referee_band &&
+      inputs.contains `Diameter.Paper.referee_same_limit &&
       inputs.contains `Diameter.Paper.simultaneous_small_links &&
       inputs.contains `Diameter.Paper.finite_small_links &&
       inputs.contains `Diameter.Paper.prescription_small_links &&

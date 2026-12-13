@@ -211,7 +211,7 @@ theorem prescription_small_links :
   · intro n i
     have fit : Fits (b n).c (b n).k (b n).scale (b n).T (π/16) 1 := by
       rw [h₃,h₄,tm]
-      exact bandok _ _ (hk n) (hl n) (b n).ha (lt_min_iff.mp (h₅ n)).2
+      exact bandok _ _ (hk n) (hl n).le (b n).ha (lt_min_iff.mp (h₅ n)).2
     have lo := vol _ _ _ (actual_lip (p i) (b n) hc (h₃ n) (gl n) fit)
       (reads _ hg hs)
     have hi := actual_finite (p i) (b n)
