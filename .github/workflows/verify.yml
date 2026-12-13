@@ -6,6 +6,32 @@ on:
 permissions:
   contents: read
 jobs:
+  appendix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify source checksums and regenerate the offline guide
+        run: |
+          sha256sum --check --quiet SHA256SUMS
+          python3 tools/guide.py
+          git diff --exit-code -- docs/index.html
+      - name: Compare Appendix A identities and nonzero-connection samples
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/checks"
+          py="$RUNNER_TEMP/checks/bin/python"
+          "$py" -m pip install --no-cache-dir -r Checks/requirements.txt
+          for script in check_connection_jets.py check_band_jets.py cap_nonzero.py; do
+            "$py" -I "Checks/$script"
+          done | tee "$RUNNER_TEMP/results.txt"
+          diff -u Checks/expected-output.txt "$RUNNER_TEMP/results.txt"
   formalization:
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -26,5 +52,5 @@ jobs:
         run: |
           set -euo pipefail
           lake env bash replay.sh .lake/build/lib/lean 2>&1 | tee "$RUNNER_TEMP/kernel.log"
-          grep -Fq "PASS: 6215 declarations" "$RUNNER_TEMP/kernel.log"
+          grep -Fq "PASS: 6223 declarations" "$RUNNER_TEMP/kernel.log"
           if grep -Fq "PANIC" "$RUNNER_TEMP/kernel.log"; then exit 1; fi

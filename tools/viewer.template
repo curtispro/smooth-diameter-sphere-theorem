@@ -31,7 +31,7 @@ aside{width:100%;height:170px;padding:8px 12px}#count{margin:4px}dialog header{p
 </style></head><body>
 <header><div class="bar"><span aria-hidden="true">Σ⁷</span><strong>Lean · Review guide</strong><a href="#Review.lean@1">Browse source</a></div></header>
 <main>
-<div class="eyebrow">Riemannian geometry &nbsp; / &nbsp; 12 December 2026</div>
+<div class="eyebrow">Riemannian geometry &nbsp; / &nbsp; 13 December 2026</div>
 <h1>Almost maximal diameter and smooth stability in dimension seven</h1>
 <div class="author">Curtis Pro &nbsp;·&nbsp; California State University, Stanislaus</div>
 <nav aria-label="Jump to"><a href="#a1">Conclusion</a><a href="#a2">Hypothesis</a><a href="#a3">Proposition 1</a><a href="#a4">Proposition 2</a><a href="#a5">Theorem A</a><a href="#a6">Theorem B</a><a href="#run">Verification</a></nav>
@@ -44,11 +44,12 @@ lake exe cache get
 lake build
 lake env lean -DwarningAsError=true Review.lean
 lake env bash replay.sh .lake/build/lib/lean</pre></details>
-<p>The source package contains 238 core proof modules and 6 supplementary proof modules. The replay checked 6,215 distinct declarations using previously compiled objects. The reported dependencies were <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+<p>The source package contains 238 core proof modules and 6 supplementary proof modules. The replay checked 6,223 distinct declarations after a clean project build. The reported dependencies were <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
 <p>The paper supplies the smooth classification, the Riemannian volume argument and the geometric identification of the limit, including its Alexandrov curvature and singular points. Verify the mathematical meaning of the definitions separately.</p>
+<p>The Appendix A checks compare coordinate and frame formulas symbolically and test 128 nonzero connection samples. Their instructions and output are included below.</p>
 %%extra%%
 </section>
-<footer>Companion to the review manuscript · TeX SHA-256 prefix 3a5ee0ad17e1b5cc<br>OpenAI’s ChatGPT assisted with the formalization and review materials.</footer>
+<footer>Companion to the December 13 manuscript · See the build guide for source hashes<br>OpenAI’s ChatGPT assisted with the formalization and symbolic calculations.</footer>
 </main>
 <dialog id="reader" aria-label="Source viewer"><header><strong id="filename">Source</strong><button id="wrap">Wrap</button><button id="close">Close</button></header>
 <div class="grid"><aside><input type="search" id="find" aria-label="Search names and source text" placeholder="Search files or Lean text"><div id="count" aria-live="polite"></div><div id="files"></div></aside>

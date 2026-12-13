@@ -15,6 +15,7 @@ def main (args : List String) : IO Unit := do
   let mut externalImports : Array Import := #[]
   let mut count := 0
   let mut thms := 0
+  let mut helpers := 0
   for mod in mods do
     let (md, _) ← readModuleData (← findOLean mod)
     parts := parts.push (mod, md)
@@ -24,6 +25,9 @@ def main (args : List String) : IO Unit := do
     for ci in md.constants do
       count := count+1
       if ci.isUnsafe || ci.isPartial then
+        unless mod == `Formal.PaperPowers && ci.name == `Diameter.MetricPath.power._unsafe_rec do
+          throw <| IO.userError s!"Unexpected unsafe or partial declaration {ci.name}"
+        helpers := helpers + 1
         IO.println s!"Outside logical replay (unsafe or partial): {mod} {ci.name}"
         continue
       if ci matches .axiomInfo _ then
@@ -73,6 +77,12 @@ def main (args : List String) : IO Unit := do
   for ax in s.axioms do
     unless allowed.contains ax do throw <| IO.userError s!"Unapproved axiom: {ax}"
   IO.println s!"Axioms in dependency closure: {s.axioms}"
-  unless count == 6231 && inputs.contains `Diameter.Paper.both_of_exoticDPR do
+  unless count == 6239 && helpers == 1 && inputs.size == 6223 && thms == 4623 &&
+      inputs.contains `Diameter.Paper.both_of_exoticDPR &&
+      inputs.contains `Diameter.Paper.linkBound_range &&
+      inputs.contains `Diameter.Paper.simultaneous_small_links &&
+      inputs.contains `Diameter.Paper.finite_small_links &&
+      inputs.contains `Diameter.Paper.prescription_small_links &&
+      inputs.contains `Diameter.Paper.instability_small_links_of_exoticDPR do
     throw <| IO.userError "Unexpected declaration count or missing conclusion"
   IO.println s!"PASS: {names.size} declarations present in the checked environment, all types matched."

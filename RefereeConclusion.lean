@@ -42,4 +42,37 @@ theorem both_of_exoticDPR (hX : ExoticDPR) :
 
 #print axioms both_of_exoticDPR
 #check both_of_exoticDPR
+
+/-- The same topological input yields instability at each sufficiently
+    small radius, for any prescribed sequence of diameters approaching π. -/
+theorem instability_small_links_of_exoticDPR (hX : ExoticDPR) :
+    ∃ (p : RefPaths) (t α : ℝ), (∀ i, Positive (p i) Six) ∧
+      0 < t ∧ 0 < α ∧ 0 < linkBound t α ∧ linkBound t α < 1/4 ∧
+      ∀ c : ℝ, 0 < c → c ≤ linkBound t α → ∃ v : ℝ, 0 < v ∧
+      ∀ D : ℕ → ℝ, (∀ n, π/2 < D n ∧ D n < π) →
+        Tendsto D atTop (𝓝 π) →
+        ∃ (b : ℕ → Schedule)
+          (h : Common (marks := fun i : Fin 28 => power dpr i.val) p Six b c (CapProfile.finish α t)),
+          (∀ n, (b n).L = D n) ∧
+          (∀ n, Certified (p (alternating n)) Six (b n) ∧
+            Intrinsic (p (alternating n)) (b n) (D n) ∧
+            ENNReal.ofReal v ≤ intrinsicMeasure 7 (Actual (p (alternating n)) (b n)) ∧
+            intrinsicMeasure 7 (Actual (p (alternating n)) (b n)) < ⊤) ∧
+          Metric.diam (univ : Set h.Limit) = π ∧
+          dimH (univ : Set h.Limit) = 7 ∧
+          0 < intrinsicMeasure 7 h.Limit ∧ intrinsicMeasure 7 h.Limit < ⊤ ∧
+          Tendsto (fun n => toGHSpace (Actual (p (alternating n)) (b n)))
+             atTop (𝓝 (toGHSpace h.Limit)) ∧
+          ¬ TailDiffeomorphic b := by
+  obtain ⟨p,t,α,hp,ht,ha,hl,hu,allLinks⟩ := prescription_small_links
+  refine ⟨p,t,α,hp,ht,ha,hl,hu,?_⟩
+  intro c hc hcl
+  obtain ⟨v,hv,make⟩ := allLinks c hc hcl
+  refine ⟨v,hv,?_⟩
+  intro D hd lim
+  obtain ⟨b,h,he,cert,diam,dim,lo,hi,_,ord⟩ := make D hd lim
+  exact ⟨b,h,he,fun n => cert n (alternating n),diam,dim,lo,hi,ord alternating,
+    alternation_not_stable (different_of_exoticDPR hX) b⟩
+
+#print axioms instability_small_links_of_exoticDPR
 end Diameter.Paper

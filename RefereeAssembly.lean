@@ -57,15 +57,110 @@ theorem referee_same_limit {p q : RefPaths} {b d : ℕ → Schedule} {c T U : �
   let e : h.Limit ≃ j.Limit := Equiv.refl _
   exact ⟨⟨e,Isometry.of_dist_eq (fun _ _ => rfl)⟩⟩
 
-/-- The common family is chosen before any sequence of diameters. The
-    lower bound v is independent of the sequence, the index and the marking. -/
-theorem refereed_prescription :
-    ∃ (p : RefPaths) (c T v : ℝ), 0 < c ∧ c < 1/2 ∧ 0 < v ∧
-      (∀ i, Positive (p i) Six) ∧
+section Radius
+open CapProfile
+
+/-- The paper's sufficient upper endpoint. It is independent of the target diameter. -/
+def linkBound (t α : ℝ) : ℝ := f t / (4 * finish α t)
+
+theorem linkBound_range {t α : ℝ} (ht : 0 < t) (ha : 0 < α) :
+    0 < linkBound t α ∧ linkBound t α < 1/4 := by
+  have htT := finish_gt_start ha ht
+  have hT := ht.trans htT
+  have hf : f t ≤ t := div_le_self ht.le
+    (Real.one_le_rpow (by linarith [sq_nonneg t]) (by norm_num))
+  unfold linkBound
+  exact ⟨div_pos (f_pos ht) (by positivity),
+    (div_lt_iff₀ (by positivity : 0 < 4 * finish α t)).mpr (by linarith)⟩
+
+variable {E V : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] [Nontrivial E]
+  {I : Type*} {marks : I → Mark E} {paths : ∀ i, Angular (marks i)}
+
+/-- One fixed start and rate work for the entire half-open range of link radii.
+    The scale can then be made arbitrarily small, separately for each c and k. -/
+theorem simultaneous_small_links [Finite I] (hd : finrank ℝ E = finrank ℝ V + 1)
+    (hm : 2 ≤ finrank ℝ V) (hp : ∀ i, Positive (paths i) V) :
+    ∃ t α : ℝ, 0 < t ∧ 0 < α ∧ 0 < linkBound t α ∧ linkBound t α < 1/4 ∧
+      ∀ c : ℝ, 0 < c → c ≤ linkBound t α →
+      ∀ k : ℝ, 1 < k → ∀ δ : ℝ, 0 < δ → ∃ b : Schedule,
+        b.start = t ∧ b.rate = α ∧ b.c = c ∧ b.k = k ∧
+          b.scale < δ ∧ ∀ i, Certified (paths i) V b := by
+  haveI : Nontrivial V := Module.finrank_pos_iff.mp (by omega : 0 < finrank ℝ V)
+  have hr : 1 < Module.rank ℝ V := by
+    rw [← Module.finrank_eq_rank]
+    exact_mod_cast (show 1 < finrank ℝ V from hm)
+  obtain ⟨κ,K,hκ,hK,h⟩ := family_bounds hp
+  obtain ⟨t,α,_,u⟩ := Band.choose hκ hK
+  obtain ⟨hl,hu⟩ := linkBound_range u.tpos u.slow
+  refine ⟨t,α,u.tpos,u.slow,hl,hu,?_⟩
+  intro c hc hcl k hk δ hδ
+  have hT := u.Tpos
+  have hct := (le_div_iff₀ (by positivity : 0 < 4 * finish α t)).mp hcl
+  have hclose : c * finish α t ≤ f t / 4 := by linarith only [hct]
+  have g : Band.Settings κ K t α c :=
+    ⟨hκ,hK,u.start,u.start',u.slow,u.small,u.mixed,hc,
+      by linarith only [hcl,hu],by linarith only [hclose,f_pos u.tpos]⟩
+  obtain ⟨a,ha,had,hs,hw⟩ := g.scales hk hδ
+  let b : Schedule := ⟨k,a,α,t,c,zero_lt_one.trans hk,ha,g.slow,g.tpos,
+    hc.le,g.c_lt,hs.trans (by norm_num)⟩
+  have ready : ChosenDouble.Ready κ K b :=
+    ⟨hk,g,hs,fun s hss => hw s hss.1 hss.2⟩
+  exact ⟨b,rfl,rfl,rfl,rfl,had,fun i => (h i).certified hd hr ready⟩
+
+/-- The finite-family form of Proposition 2, with a prescribed link. -/
+theorem finite_small_links [Finite I] (hd : finrank ℝ E = finrank ℝ V + 1)
+    (hm : 2 ≤ finrank ℝ V) (hp : ∀ i, Positive (paths i) V) :
+    ∃ t α : ℝ, 0 < t ∧ 0 < α ∧ 0 < linkBound t α ∧ linkBound t α < 1/4 ∧
+    ∀ c : ℝ, 0 < c → c ≤ linkBound t α → ∃ s : Parameter → Schedule,
+    (∀ k, (s k).k = k.val ∧ (s k).c = c ∧ (s k).scale < k.val - 1 ∧
+      ∀ i, Certified (paths i) V (s k) ∧ Intrinsic (paths i) (s k) (π / k.val) ∧
+        intrinsicMeasure (finrank ℝ E) (Actual (paths i) (s k)) < ⊤) ∧
+    ∀ a : ℕ → Parameter, (∀ n, (a n).val < 2) →
+      Tendsto (fun n => (a n).val) atTop (𝓝 1) →
+      Common paths V (s ∘ a) c (finish α t) := by
+  obtain ⟨t,α,ht,ha,hl,hu,make⟩ :=
+    simultaneous_small_links (marks := marks) (paths := paths) hd hm hp
+  refine ⟨t,α,ht,ha,hl,hu,?_⟩
+  intro c hc hcl
+  have hc' : c < 1/2 := by linarith only [hcl,hu]
+  have hb := make c hc hcl
+  choose s h₁ h₂ h₃ h₄ h₅ hv using fun k : Parameter =>
+    hb k.val k.property (k.val - 1) (sub_pos.mpr k.property)
+  refine ⟨s,?_,?_⟩
+  · intro k
+    refine ⟨h₄ k,h₃ k,h₅ k,fun i => ⟨hv k i,?_,actual_finite _ _⟩⟩
+    rw [← h₄ k]
+    exact (hv k i).1.distance
+  · intro a h2 hv'
+    refine ⟨hc,hc',ht.trans (CapProfile.finish_gt_start ha ht),fun n => h₃ (a n),
+      ?_,?_,?_,?_,?_,fun n i => hv (a n) i⟩
+    · intro n
+      simp only [Function.comp_apply, Schedule.T,h₁,h₂]
+    · intro n
+      simp only [Function.comp_apply,h₄]
+      exact (a n).property
+    · intro n
+      simpa only [Function.comp_apply,h₄] using h2 n
+    · simpa only [Function.comp_apply,h₄] using hv'
+    · have h0 : Tendsto (fun n => (a n).val - 1) atTop (𝓝 0) := by
+        simpa using hv'.sub_const 1
+      exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h0
+        (fun n => (s (a n)).ha.le) (fun n => (h₅ (a n)).le)
+
+end Radius
+
+/-- The geometric statement of Theorem B on the 28 marked doubles.
+    Once c is prescribed, v works for every diameter sequence and every index. -/
+theorem prescription_small_links :
+    ∃ (p : RefPaths) (t α : ℝ), (∀ i, Positive (p i) Six) ∧
+      0 < t ∧ 0 < α ∧ 0 < linkBound t α ∧ linkBound t α < 1/4 ∧
+      ∀ c : ℝ, 0 < c → c ≤ linkBound t α → ∃ v : ℝ, 0 < v ∧
       ∀ D : ℕ → ℝ, (∀ n, π/2 < D n ∧ D n < π) →
         Tendsto D atTop (𝓝 π) →
         ∃ (b : ℕ → Schedule)
-          (h : Common (marks := fun i : Fin 28 => power dpr i.val) p Six b c T),
+          (h : Common (marks := fun i : Fin 28 => power dpr i.val) p Six b c (CapProfile.finish α t)),
           (∀ n, (b n).L = D n) ∧
           (∀ n i, Certified (p i) Six (b n) ∧ Intrinsic (p i) (b n) (D n) ∧
             ENNReal.ofReal v ≤ intrinsicMeasure 7 (Actual (p i) (b n)) ∧
@@ -77,8 +172,14 @@ theorem refereed_prescription :
           (∀ σ : ℕ → Fin 28, Tendsto (fun n => toGHSpace (Actual (p (σ n)) (b n)))
              atTop (𝓝 (toGHSpace h.Limit))) := by
   obtain ⟨p,hp,_⟩ := original_family
-  obtain ⟨t,α,c,ht,ha,hc,hc',make⟩ :=
-    simultaneous (marks := fun i : Fin 28 => power dpr i.val) (paths := p) dim7 dim2 hp
+
+  obtain ⟨t,α,ht,ha,hlow,hup,allLinks⟩ :=
+    simultaneous_small_links (marks := fun i : Fin 28 => power dpr i.val)
+      (paths := p) dim7 dim2 hp
+  refine ⟨p,t,α,hp,ht,ha,hlow,hup,?_⟩
+  intro c hc hcl
+  have hc' : c < 1/2 := by linarith only [hcl,hup]
+  have make := allLinks c hc hcl
   let T := CapProfile.finish α t
   have ht' : 0 < T := ht.trans (CapProfile.finish_gt_start ha ht)
   obtain ⟨d,hd,bandok⟩ := referee_band hc (by linarith) ht'
@@ -86,7 +187,7 @@ theorem refereed_prescription :
   have hs : π/4 < π/2 := by linarith [pi_pos]
   obtain ⟨v,hv,vol⟩ := uniform_image_floor (annulus_nonempty (E := Space) hg hs)
     (annulusLip_pos hc)
-  refine ⟨p,c,T,v,hc,hc',hv,hp,?_⟩
+  refine ⟨v,hv,?_⟩
   intro D rangeD convD
   let k : ℕ → ℝ := fun n => π / D n
   have hD (n : ℕ) : 0 < D n := (by positivity : 0 < π/2).trans (rangeD n).1
@@ -124,6 +225,33 @@ theorem refereed_prescription :
   · simpa only [TwistMark.real_dimension] using h.limit_noncollapse
   · simpa only [TwistMark.real_dimension] using h.limit_finite
 
+/-- The common family is chosen before any sequence of diameters. The
+    lower bound v is independent of the sequence, the index and the marking. -/
+theorem refereed_prescription :
+    ∃ (p : RefPaths) (c T v : ℝ), 0 < c ∧ c < 1/2 ∧ 0 < v ∧
+      (∀ i, Positive (p i) Six) ∧
+      ∀ D : ℕ → ℝ, (∀ n, π/2 < D n ∧ D n < π) →
+        Tendsto D atTop (𝓝 π) →
+        ∃ (b : ℕ → Schedule)
+          (h : Common (marks := fun i : Fin 28 => power dpr i.val) p Six b c T),
+          (∀ n, (b n).L = D n) ∧
+          (∀ n i, Certified (p i) Six (b n) ∧ Intrinsic (p i) (b n) (D n) ∧
+            ENNReal.ofReal v ≤ intrinsicMeasure 7 (Actual (p i) (b n)) ∧
+            intrinsicMeasure 7 (Actual (p i) (b n)) < ⊤) ∧
+          Metric.diam (univ : Set h.Limit) = π ∧
+          dimH (univ : Set h.Limit) = 7 ∧
+          0 < intrinsicMeasure 7 h.Limit ∧ intrinsicMeasure 7 h.Limit < ⊤ ∧
+          (∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ i, ghDist (Actual (p i) (b n)) h.Limit < ε) ∧
+          (∀ σ : ℕ → Fin 28, Tendsto (fun n => toGHSpace (Actual (p (σ n)) (b n)))
+             atTop (𝓝 (toGHSpace h.Limit))) := by
+  obtain ⟨p,t,α,hp,_,_,hl,hu,h⟩ := prescription_small_links
+  obtain ⟨v,hv,hv'⟩ := h (linkBound t α) hl le_rfl
+  exact ⟨p,linkBound t α,CapProfile.finish α t,v,hl,by linarith only [hu],hv,hp,hv'⟩
+
+#print axioms linkBound_range
+#print axioms simultaneous_small_links
+#print axioms finite_small_links
+#print axioms prescription_small_links
 #print axioms refereed_generator
 #print axioms referee_same_limit
 #print axioms refereed_prescription

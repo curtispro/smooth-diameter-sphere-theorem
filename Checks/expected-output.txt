@@ -1,0 +1,6 @@
+1296 exact curvature entries checked successfully.
+Counts by number of vertical indices in each pair {(0, 0): 225, (0, 1): 270, (0, 2): 45, (1, 0): 270, (1, 1): 324, (1, 2): 54, (2, 0): 45, (2, 1): 54, (2, 2): 9}
+Exact full curvature comparison on all 21 x 21 pairs passed {2: 36, 3: 180, 4: 225}
+Tilted frame, including the sign and factor two of the Codazzi term, passed
+Normalized Riccati formula checked for all 36 angular entries
+SUCCESS by r: Counter({7: 25, 5: 25, 2: 24, 6: 21, 4: 19, 3: 14})

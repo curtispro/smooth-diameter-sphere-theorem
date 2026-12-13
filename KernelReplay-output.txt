@@ -15,7 +15,7 @@ Repeat Formal.SouthCheckTransport NegMemClass.neg.congr_simp, type matches true,
 Repeat Formal.SouthCheckTransport Diameter.SouthCheck.curvature.eq_1, type matches true, proof matches true
 Repeat Formal.TwistGH Diameter.AngularProof.actualMetric.congr_simp, type matches true, proof matches true
 Repeat Formal.TwistReturn Diameter.Cometric.coMetric.congr_simp, type matches true, proof matches true
-6231 records from 244 modules and 6215 declarations, including 4616 theorem declarations
+6239 records from 244 modules and 6223 declarations, including 4623 theorem declarations
 Replaying local declarations with Lean.Environment.replay
 Checked module 1: Formal.AngularHausdorff, 7 new declarations
 Checked module 2: Formal.AngularInverseChart, 3 new declarations
@@ -256,10 +256,10 @@ Checked module 236: Formal.AngularNoncollapse, 7 new declarations
 Checked module 237: Formal.CompletePaper, 12 new declarations
 Checked module 238: Formal.FullPrescription, 5 new declarations
 Checked module 239: RefereeAlternation, 20 new declarations
-Checked module 240: RefereeAssembly, 9 new declarations
+Checked module 240: RefereeAssembly, 16 new declarations
 Checked module 241: RefereeIdentity, 66 new declarations
 Checked module 242: RefereeInstability, 2 new declarations
 Checked module 243: Formal.AngularDimension, 2 new declarations
-Checked module 244: RefereeConclusion, 1 new declarations
+Checked module 244: RefereeConclusion, 2 new declarations
 Axioms in dependency closure: #[propext, Classical.choice, Quot.sound]
-PASS: 6215 declarations present in the checked environment, all types matched.
+PASS: 6223 declarations present in the checked environment, all types matched.

@@ -115,6 +115,149 @@ Diameter.Paper.original_powers (n : ℕ) :
             Diameter.AngularProof.Intrinsic g b (Real.pi / k) ∧
               Diameter.AngularProof.AllIndependent (Diameter.ExplicitDisk.metric g b)
 'Diameter.Paper.original_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Diameter.Paper.linkBound : ℝ → ℝ → ℝ :=
+fun t α => CapProfile.f t / (4 * CapProfile.finish α t)
+Diameter.Paper.linkBound_range {t α : ℝ} (ht : 0 < t) (ha : 0 < α) :
+  0 < Diameter.Paper.linkBound t α ∧ Diameter.Paper.linkBound t α < 1 / 4
+Diameter.Paper.simultaneous_small_links.{u_1} {E V : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] [Nontrivial E]
+  {I : Type u_1} {marks : I → Diameter.MarkedDouble.Mark E} {paths : (i : I) → Diameter.MarkedDouble.Angular (marks i)}
+  [Finite I] (hd : Module.finrank ℝ E = Module.finrank ℝ V + 1) (hm : 2 ≤ Module.finrank ℝ V)
+  (hp : ∀ (i : I), Diameter.AngularProof.Positive (paths i) V) :
+  ∃ t α,
+    0 < t ∧
+      0 < α ∧
+        0 < Diameter.Paper.linkBound t α ∧
+          Diameter.Paper.linkBound t α < 1 / 4 ∧
+            ∀ (c : ℝ),
+              0 < c →
+                c ≤ Diameter.Paper.linkBound t α →
+                  ∀ (k : ℝ),
+                    1 < k →
+                      ∀ (δ : ℝ),
+                        0 < δ →
+                          ∃ b,
+                            b.start = t ∧
+                              b.rate = α ∧
+                                b.c = c ∧
+                                  b.k = k ∧ b.scale < δ ∧ ∀ (i : I), Diameter.AngularProof.Certified (paths i) V b
+Diameter.Paper.finite_small_links.{u_1} {E V : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] [Nontrivial E]
+  {I : Type u_1} {marks : I → Diameter.MarkedDouble.Mark E} {paths : (i : I) → Diameter.MarkedDouble.Angular (marks i)}
+  [Finite I] (hd : Module.finrank ℝ E = Module.finrank ℝ V + 1) (hm : 2 ≤ Module.finrank ℝ V)
+  (hp : ∀ (i : I), Diameter.AngularProof.Positive (paths i) V) :
+  ∃ t α,
+    0 < t ∧
+      0 < α ∧
+        0 < Diameter.Paper.linkBound t α ∧
+          Diameter.Paper.linkBound t α < 1 / 4 ∧
+            ∀ (c : ℝ),
+              0 < c →
+                c ≤ Diameter.Paper.linkBound t α →
+                  ∃ s,
+                    (∀ (k : Diameter.Paper.Parameter),
+                        (s k).k = ↑k ∧
+                          (s k).c = c ∧
+                            (s k).scale < ↑k - 1 ∧
+                              ∀ (i : I),
+                                Diameter.AngularProof.Certified (paths i) V (s k) ∧
+                                  Diameter.AngularProof.Intrinsic (paths i) (s k) (Real.pi / ↑k) ∧
+                                    Diameter.AngularProof.intrinsicMeasure (Module.finrank ℝ E)
+                                        (Diameter.AngularProof.Actual (paths i) (s k)) <
+                                      ⊤) ∧
+                      ∀ (a : ℕ → Diameter.Paper.Parameter),
+                        (∀ (n : ℕ), ↑(a n) < 2) →
+                          Filter.Tendsto (fun n => ↑(a n)) Filter.atTop (nhds 1) →
+                            Diameter.AngularProof.Common paths V (s ∘ a) c (CapProfile.finish α t)
+'Diameter.Paper.finite_small_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter.Paper.prescription_small_links :
+  ∃ p t α,
+    (∀ (i : Fin 28), Diameter.AngularProof.Positive (p i) Diameter.Paper.Six) ∧
+      0 < t ∧
+        0 < α ∧
+          0 < Diameter.Paper.linkBound t α ∧
+            Diameter.Paper.linkBound t α < 1 / 4 ∧
+              ∀ (c : ℝ),
+                0 < c →
+                  c ≤ Diameter.Paper.linkBound t α →
+                    ∃ v,
+                      0 < v ∧
+                        ∀ (D : ℕ → ℝ),
+                          (∀ (n : ℕ), Real.pi / 2 < D n ∧ D n < Real.pi) →
+                            Filter.Tendsto D Filter.atTop (nhds Real.pi) →
+                              ∃ b,
+                                ∃ (h : Diameter.AngularProof.Common p Diameter.Paper.Six b c (CapProfile.finish α t)),
+                                  (∀ (n : ℕ), (b n).L = D n) ∧
+                                    (∀ (n : ℕ) (i : Fin 28),
+                                        Diameter.AngularProof.Certified (p i) Diameter.Paper.Six (b n) ∧
+                                          Diameter.AngularProof.Intrinsic (p i) (b n) (D n) ∧
+                                            ENNReal.ofReal v ≤
+                                                Diameter.AngularProof.intrinsicMeasure 7
+                                                  (Diameter.AngularProof.Actual (p i) (b n)) ∧
+                                              Diameter.AngularProof.intrinsicMeasure 7
+                                                  (Diameter.AngularProof.Actual (p i) (b n)) <
+                                                ⊤) ∧
+                                      Metric.diam Set.univ = Real.pi ∧
+                                        dimH Set.univ = 7 ∧
+                                          0 < Diameter.AngularProof.intrinsicMeasure 7 h.Limit ∧
+                                            Diameter.AngularProof.intrinsicMeasure 7 h.Limit < ⊤ ∧
+                                              (∀ (ε : ℝ),
+                                                  0 < ε →
+                                                    ∀ᶠ (n : ℕ) in Filter.atTop,
+                                                      ∀ (i : Fin 28),
+                                                        GromovHausdorff.ghDist
+                                                            (Diameter.AngularProof.Actual (p i) (b n)) h.Limit <
+                                                          ε) ∧
+                                                ∀ (σ : ℕ → Fin 28),
+                                                  Filter.Tendsto
+                                                    (fun n =>
+                                                      GromovHausdorff.toGHSpace
+                                                        (Diameter.AngularProof.Actual (p (σ n)) (b n)))
+                                                    Filter.atTop (nhds (GromovHausdorff.toGHSpace h.Limit))
+'Diameter.Paper.prescription_small_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter.Paper.instability_small_links_of_exoticDPR (hX : Diameter.Paper.ExoticDPR) :
+  ∃ p t α,
+    (∀ (i : Fin 28), Diameter.AngularProof.Positive (p i) Diameter.Paper.Six) ∧
+      0 < t ∧
+        0 < α ∧
+          0 < Diameter.Paper.linkBound t α ∧
+            Diameter.Paper.linkBound t α < 1 / 4 ∧
+              ∀ (c : ℝ),
+                0 < c →
+                  c ≤ Diameter.Paper.linkBound t α →
+                    ∃ v,
+                      0 < v ∧
+                        ∀ (D : ℕ → ℝ),
+                          (∀ (n : ℕ), Real.pi / 2 < D n ∧ D n < Real.pi) →
+                            Filter.Tendsto D Filter.atTop (nhds Real.pi) →
+                              ∃ b,
+                                ∃ (h : Diameter.AngularProof.Common p Diameter.Paper.Six b c (CapProfile.finish α t)),
+                                  (∀ (n : ℕ), (b n).L = D n) ∧
+                                    (∀ (n : ℕ),
+                                        Diameter.AngularProof.Certified (p (Diameter.Paper.alternating n))
+                                            Diameter.Paper.Six (b n) ∧
+                                          Diameter.AngularProof.Intrinsic (p (Diameter.Paper.alternating n)) (b n)
+                                              (D n) ∧
+                                            ENNReal.ofReal v ≤
+                                                Diameter.AngularProof.intrinsicMeasure 7
+                                                  (Diameter.AngularProof.Actual (p (Diameter.Paper.alternating n))
+                                                    (b n)) ∧
+                                              Diameter.AngularProof.intrinsicMeasure 7
+                                                  (Diameter.AngularProof.Actual (p (Diameter.Paper.alternating n))
+                                                    (b n)) <
+                                                ⊤) ∧
+                                      Metric.diam Set.univ = Real.pi ∧
+                                        dimH Set.univ = 7 ∧
+                                          0 < Diameter.AngularProof.intrinsicMeasure 7 h.Limit ∧
+                                            Diameter.AngularProof.intrinsicMeasure 7 h.Limit < ⊤ ∧
+                                              Filter.Tendsto
+                                                  (fun n =>
+                                                    GromovHausdorff.toGHSpace
+                                                      (Diameter.AngularProof.Actual (p (Diameter.Paper.alternating n))
+                                                        (b n)))
+                                                  Filter.atTop (nhds (GromovHausdorff.toGHSpace h.Limit)) ∧
+                                                ¬Diameter.Paper.TailDiffeomorphic b
+'Diameter.Paper.instability_small_links_of_exoticDPR' depends on axioms: [propext, Classical.choice, Quot.sound]
 Diameter.Paper.refereed_prescription :
   ∃ p c T v,
     0 < c ∧

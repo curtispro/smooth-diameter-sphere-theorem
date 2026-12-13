@@ -12,7 +12,11 @@ with tempfile.TemporaryDirectory(prefix='diameter-') as d:
     out=Path(d)
     (out/'Formal').mkdir()
     env=dict(os.environ)
-    env['LEAN_PATH']=os.pathsep.join([str(out),env.get('LEAN_PATH','')])
+    # Even a checkout with an old Lake build must use only the fresh project objects.
+    project = Path('.lake/build/lib/lean').resolve()
+    external = [p for p in env.get('LEAN_PATH','').split(os.pathsep)
+                if p and Path(p).resolve() != project]
+    env['LEAN_PATH']=os.pathsep.join([str(out),*external])
     def compile_one(p):
         before = digest(p)
         cmd=['lean','-j2','-DwarningAsError=true','-o',str(out/p.with_suffix('.olean')),str(p)]
@@ -56,7 +60,7 @@ with tempfile.TemporaryDirectory(prefix='diameter-') as d:
 
     # Additional checks on the same fresh objects. No changes to Formal/.
     for name in ('RefereeBand','RefereeAlternation','RefereeAssembly','RefereeIdentity',
-                 'RefereeInstability','RefereeConclusion','ReviewAudit'):
+                 'RefereeInstability','RefereeConclusion','ReviewAudit','Review'):
         src = Path(name + '.lean')
         h, log = compile_one(src)
         print(h,src)
@@ -69,5 +73,5 @@ with tempfile.TemporaryDirectory(prefix='diameter-') as d:
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     print(check.stdout, end="")
     check.check_returncode()
-    if "PANIC" in check.stdout or "PASS: 6215 declarations" not in check.stdout:
+    if "PANIC" in check.stdout or "PASS: 6223 declarations" not in check.stdout:
         raise RuntimeError("Kernel replay did not complete cleanly")

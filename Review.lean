@@ -31,6 +31,15 @@ Compare the printed statements with Appendix B and the source links in README.md
 -- 4. Theorem A on the marked doubles and Theorem B for prescribed sequences.
 #check Diameter.Paper.original_powers
 #print axioms Diameter.Paper.original_powers
+#print Diameter.Paper.linkBound
+#check Diameter.Paper.linkBound_range
+#check Diameter.Paper.simultaneous_small_links
+#check Diameter.Paper.finite_small_links
+#print axioms Diameter.Paper.finite_small_links
+#check Diameter.Paper.prescription_small_links
+#print axioms Diameter.Paper.prescription_small_links
+#check Diameter.Paper.instability_small_links_of_exoticDPR
+#print axioms Diameter.Paper.instability_small_links_of_exoticDPR
 #check Diameter.Paper.refereed_prescription
 #print axioms Diameter.Paper.refereed_prescription
 #check Diameter.Paper.referee_same_limit
