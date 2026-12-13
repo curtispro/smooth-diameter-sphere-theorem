@@ -77,4 +77,6 @@ The original draft has TeX SHA-256 `3a5ee0ad17e1b5cc1b8e9baf36f4423a2fddd1dccd5e
 
 [The interval theorem](https://github.com/curtispro/smooth-diameter-sphere-theorem/tree/d672f21866e2bdf274cd2e610c21aaeec4fe4c18) introduced the uniform choice of radius and measure bound. The archived clean build in `Checks/clean-build.txt` covers that revision. The current verification additionally checks the explicit formula for the threshold and extends the comparison lemma to k = 2.
 
+The revised December 13 manuscript cites [proof commit `0cbcd88f51f0`](https://github.com/curtispro/smooth-diameter-sphere-theorem/tree/0cbcd88f51f00913a33941e393722eff788f5fed). Its TeX SHA-256 is `9fc156a5c1d889d816a5b5f89a5218149a54634358428fa8d34452cce1baf935` (UTF-8, LF, including the final newline). The follow-up commit records the digest in this README and the offline guide.
+
 OpenAI's ChatGPT assisted in developing the manuscript, Lean formalization and symbolic calculations. The six files whose names start with `Referee` contain supplementary formal arguments. Their historical names imply no external endorsement.
