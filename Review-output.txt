@@ -1,0 +1,238 @@
+def Diameter.Paper.ExoticDPR : Prop :=
+IsEmpty
+  (Diffeomorph (modelWithCornersSelf ℝ ↥Diameter.TwistMark.Space) (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 7)))
+    (Diameter.MarkedDouble.Double (↥Diameter.TwistMark.Space) 2) Diameter.Paper.S7 ↑⊤)
+Diameter.Paper.both_of_exoticDPR (hX : Diameter.Paper.ExoticDPR) :
+  ¬Diameter.Paper.SmoothDiameterSeven ∧
+    ∃ p c T v b,
+      ∃ (h : Diameter.AngularProof.Common p Diameter.Paper.Six b c T),
+        0 < c ∧
+          c < 1 / 2 ∧
+            0 < v ∧
+              (∀ (n : ℕ), Real.pi / 2 < (b n).L ∧ (b n).L < Real.pi) ∧
+                Filter.Tendsto (fun n => (b n).L) Filter.atTop (nhds Real.pi) ∧
+                  (∀ (n : ℕ),
+                      Diameter.AngularProof.Certified (p (Diameter.Paper.alternating n)) Diameter.Paper.Six (b n) ∧
+                        Diameter.AngularProof.Intrinsic (p (Diameter.Paper.alternating n)) (b n) (b n).L ∧
+                          ENNReal.ofReal v ≤
+                              Diameter.AngularProof.intrinsicMeasure 7
+                                (Diameter.AngularProof.Actual (p (Diameter.Paper.alternating n)) (b n)) ∧
+                            Diameter.AngularProof.intrinsicMeasure 7
+                                (Diameter.AngularProof.Actual (p (Diameter.Paper.alternating n)) (b n)) <
+                              ⊤) ∧
+                    Metric.diam Set.univ = Real.pi ∧
+                      dimH Set.univ = 7 ∧
+                        0 < Diameter.AngularProof.intrinsicMeasure 7 h.Limit ∧
+                          Diameter.AngularProof.intrinsicMeasure 7 h.Limit < ⊤ ∧
+                            Filter.Tendsto
+                                (fun n =>
+                                  GromovHausdorff.toGHSpace
+                                    (Diameter.AngularProof.Actual (p (Diameter.Paper.alternating n)) (b n)))
+                                Filter.atTop (nhds (GromovHausdorff.toGHSpace h.Limit)) ∧
+                              ¬Diameter.Paper.TailDiffeomorphic b
+'Diameter.Paper.both_of_exoticDPR' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Diameter.Paper.SmoothDiameterSeven : Prop :=
+∀ (M : Type) [inst : MetricSpace M] [CompleteSpace M] [CompactSpace M] [ConnectedSpace M]
+  [inst_4 : ChartedSpace (↥Diameter.TwistMark.Space) M]
+  [inst_5 : IsManifold (modelWithCornersSelf ℝ ↥Diameter.TwistMark.Space) (↑⊤) M]
+  (A :
+    Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ ↥Diameter.TwistMark.Space) ↑⊤ ↥Diameter.TwistMark.Space
+      fun x => TangentSpace (modelWithCornersSelf ℝ ↥Diameter.TwistMark.Space) x),
+  IsRiemannianManifold (modelWithCornersSelf ℝ ↥Diameter.TwistMark.Space) M →
+    Nonempty (M ≃ₜ Diameter.Paper.S7) →
+      Real.pi / 2 < Metric.diam Set.univ →
+        Diameter.AngularProof.AllIndependent A →
+          Nonempty
+            (Diffeomorph (modelWithCornersSelf ℝ ↥Diameter.TwistMark.Space)
+              (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 7))) M Diameter.Paper.S7 ↑⊤)
+def Diameter.Paper.TailDiffeomorphic : (ℕ → Diameter.MarkedDouble.Schedule) → Prop :=
+fun b =>
+  ∃ N,
+    ∀ (i j : ℕ),
+      N ≤ i →
+        N ≤ j →
+          Nonempty
+            (Diameter.Paper.DoubleDiffeo ⋯ ⋯
+              (Diameter.MetricPath.power Diameter.Paper.dpr ↑(Diameter.Paper.alternating i))
+              (Diameter.MetricPath.power Diameter.Paper.dpr ↑(Diameter.Paper.alternating j)))
+Diameter.Paper.original_formula (x : ↥Diameter.TwistMark.Space) (hx : ‖x‖ = 1) :
+  Diameter.TwistMark.embed (Diameter.Paper.dpr.σ x) = Diameter.Blakers.attach (Diameter.TwistMark.embed x)
+Diameter.Paper.original_at_seam (X Y : ↑(Diameter.MarkedDouble.HalfBall (↥Diameter.TwistMark.Space) 2)) :
+  Diameter.MarkedDouble.unitSeam Diameter.Paper.dpr (Sum.inl X) =
+      Diameter.MarkedDouble.unitSeam Diameter.Paper.dpr (Sum.inr Y) ↔
+    ‖↑X‖ = 1 ∧ Diameter.TwistMark.embed ↑Y = Diameter.Blakers.attach (Diameter.TwistMark.embed ↑X)
+Diameter.Paper.original_on_collar {x : ↥Diameter.TwistMark.Space} (hx : ‖x‖ = 1) {s : ℝ} (hs : s ∈ Set.Ioo (-1) 1) :
+  have h₂ := ⋯;
+  Diameter.TwistMark.embed
+      (↑(Diameter.MarkedDouble.south h₂ Diameter.Paper.dpr)
+        (↑(Diameter.MarkedDouble.north (↥Diameter.TwistMark.Space) h₂).symm ((1 + s) • x))) =
+    (1 - s) • Diameter.Blakers.attach (Diameter.TwistMark.embed x)
+Diameter.Paper.standard_identity : Diameter.Paper.StandardIdentity
+Diameter.Paper.original_path :
+  ∃ g,
+    Diameter.AngularProof.Positive g Diameter.Paper.Six ∧
+      (∀ u ≤ 1 / 4, g.h u = g.h 0) ∧ ∀ (u : ℝ), 3 / 4 ≤ u → g.h u = g.h 1
+'Diameter.Paper.original_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter.Paper.proposition_two {E V : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V]
+  [InnerProductSpace ℝ V] [FiniteDimensional ℝ E] [Nontrivial E] [FiniteDimensional ℝ V]
+  {m : Diameter.MarkedDouble.Mark E} (g : Diameter.MarkedDouble.Angular m)
+  (hd : Module.finrank ℝ E = Module.finrank ℝ V + 1) (hm : 2 ≤ Module.finrank ℝ V)
+  (hp : Diameter.AngularProof.Positive g V) :
+  ∃ t₀ α c,
+    0 < t₀ ∧
+      0 < α ∧
+        0 < c ∧
+          c < 1 / 2 ∧
+            ∀ (k : ℝ),
+              1 < k →
+                ∀ (δ : ℝ),
+                  0 < δ →
+                    ∃ b,
+                      b.start = t₀ ∧
+                        b.rate = α ∧
+                          b.c = c ∧
+                            b.k = k ∧
+                              b.scale < δ ∧
+                                Diameter.AngularProof.Intrinsic g b (Real.pi / k) ∧
+                                  Diameter.AngularProof.AllIndependent (Diameter.ExplicitDisk.metric g b)
+'Diameter.Paper.proposition_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter.Paper.refereed_generator :
+  ∃ g,
+    Diameter.AngularProof.Positive g Diameter.Paper.Six ∧
+      ∀ (d : ℝ),
+        0 < d →
+          d < Real.pi →
+            ∃ b,
+              b.L = d ∧
+                Diameter.AngularProof.Intrinsic g b d ∧
+                  Diameter.AngularProof.AllIndependent (Diameter.ExplicitDisk.metric g b)
+Diameter.Paper.original_powers (n : ℕ) :
+  ∃ g,
+    Diameter.AngularProof.Positive g Diameter.Paper.Six ∧
+      ∀ (k : ℝ),
+        1 < k →
+          ∃ b,
+            Diameter.AngularProof.Intrinsic g b (Real.pi / k) ∧
+              Diameter.AngularProof.AllIndependent (Diameter.ExplicitDisk.metric g b)
+'Diameter.Paper.original_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter.Paper.refereed_prescription :
+  ∃ p c T v,
+    0 < c ∧
+      c < 1 / 2 ∧
+        0 < v ∧
+          (∀ (i : Fin 28), Diameter.AngularProof.Positive (p i) Diameter.Paper.Six) ∧
+            ∀ (D : ℕ → ℝ),
+              (∀ (n : ℕ), Real.pi / 2 < D n ∧ D n < Real.pi) →
+                Filter.Tendsto D Filter.atTop (nhds Real.pi) →
+                  ∃ b,
+                    ∃ (h : Diameter.AngularProof.Common p Diameter.Paper.Six b c T),
+                      (∀ (n : ℕ), (b n).L = D n) ∧
+                        (∀ (n : ℕ) (i : Fin 28),
+                            Diameter.AngularProof.Certified (p i) Diameter.Paper.Six (b n) ∧
+                              Diameter.AngularProof.Intrinsic (p i) (b n) (D n) ∧
+                                ENNReal.ofReal v ≤
+                                    Diameter.AngularProof.intrinsicMeasure 7
+                                      (Diameter.AngularProof.Actual (p i) (b n)) ∧
+                                  Diameter.AngularProof.intrinsicMeasure 7 (Diameter.AngularProof.Actual (p i) (b n)) <
+                                    ⊤) ∧
+                          Metric.diam Set.univ = Real.pi ∧
+                            dimH Set.univ = 7 ∧
+                              0 < Diameter.AngularProof.intrinsicMeasure 7 h.Limit ∧
+                                Diameter.AngularProof.intrinsicMeasure 7 h.Limit < ⊤ ∧
+                                  (∀ (ε : ℝ),
+                                      0 < ε →
+                                        ∀ᶠ (n : ℕ) in Filter.atTop,
+                                          ∀ (i : Fin 28),
+                                            GromovHausdorff.ghDist (Diameter.AngularProof.Actual (p i) (b n)) h.Limit <
+                                              ε) ∧
+                                    ∀ (σ : ℕ → Fin 28),
+                                      Filter.Tendsto
+                                        (fun n =>
+                                          GromovHausdorff.toGHSpace (Diameter.AngularProof.Actual (p (σ n)) (b n)))
+                                        Filter.atTop (nhds (GromovHausdorff.toGHSpace h.Limit))
+'Diameter.Paper.refereed_prescription' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter.Paper.referee_same_limit {p q : Diameter.Paper.RefPaths} {b d : ℕ → Diameter.MarkedDouble.Schedule} {c T U : ℝ}
+  (h : Diameter.AngularProof.Common p Diameter.Paper.Six b c T)
+  (j : Diameter.AngularProof.Common q Diameter.Paper.Six d c U) :
+  GromovHausdorff.toGHSpace h.Limit = GromovHausdorff.toGHSpace j.Limit
+def Diameter.AngularProof.Positive : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] →
+      {m : Diameter.MarkedDouble.Mark E} →
+        Diameter.MarkedDouble.Angular m → (V : Type) → [inst : NormedAddCommGroup V] → [InnerProductSpace ℝ V] → Prop :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {m} g V [NormedAddCommGroup V] [InnerProductSpace ℝ V] =>
+  ∀ (p : Diameter.PathConstants.SpherePath E) (i : V →L[ℝ] E),
+    (∀ (X : V), inner ℝ (Diameter.PathConstants.position p) (i X) = 0) →
+      (∀ (X Y : V), ((Diameter.PathToDouble.h g p) (i X)) (i Y) = inner ℝ X Y) →
+        ∀ (X Y : V),
+          Orthonormal ℝ ![X, Y] →
+            0 <
+              inner ℝ
+                (Diameter.SliceChart.sliceCurvature
+                  (Diameter.AngularProof.christoffel
+                    (Diameter.CoveredPath.angular g (Diameter.PathConstants.position p) i))
+                  (↑p.1, 0) X Y Y)
+                X
+def Diameter.AngularProof.AllIndependent : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] →
+      {M : Type} →
+        [inst_2 : TopologicalSpace M] →
+          [inst_3 : ChartedSpace E M] →
+            [inst_4 : IsManifold (modelWithCornersSelf ℝ E) (↑⊤) M] →
+              (Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ E) (↑⊤) E fun x =>
+                  TangentSpace (modelWithCornersSelf ℝ E) x) →
+                Prop :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {M} [TopologicalSpace M] [ChartedSpace E M]
+    [IsManifold (modelWithCornersSelf ℝ E) (↑⊤) M] A =>
+  ∀ (x : M) (U W : TangentSpace (modelWithCornersSelf ℝ E) x),
+    LinearIndependent ℝ ![U, W] → 1 < Diameter.AngularProof.sectionAt A x U W
+def Diameter.AngularProof.sectionAt : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] →
+      {M : Type} →
+        [inst_2 : TopologicalSpace M] →
+          [inst_3 : ChartedSpace E M] →
+            [inst_4 : IsManifold (modelWithCornersSelf ℝ E) (↑⊤) M] →
+              (Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ E) (↑⊤) E fun x =>
+                  TangentSpace (modelWithCornersSelf ℝ E) x) →
+                (x : M) → TangentSpace (modelWithCornersSelf ℝ E) x → TangentSpace (modelWithCornersSelf ℝ E) x → ℝ :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {M} [TopologicalSpace M] [ChartedSpace E M]
+    [IsManifold (modelWithCornersSelf ℝ E) (↑⊤) M] A x U W =>
+  Diameter.QuotCheck.sec (Diameter.AngularProof.coeffAt A x) (↑(chartAt E x) x) U W
+def Diameter.QuotCheck.sec.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → (E → Diameter.SliceChart.Form E) → E → E → E → ℝ :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] g p X Y =>
+  Diameter.QuotCheck.num g p X Y / Diameter.QuotCheck.gram g p X Y
+def Diameter.QuotCheck.num.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → (E → Diameter.SliceChart.Form E) → E → E → E → ℝ :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] g p X Y =>
+  ((g p) (Diameter.QuotCheck.curvature (Diameter.QuotCheck.gamma g) p X Y Y)) X
+def Diameter.QuotCheck.gram.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → (E → Diameter.SliceChart.Form E) → E → E → E → ℝ :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] g p X Y => ((g p) X) X * ((g p) Y) Y - ((g p) X) Y ^ 2
+def Diameter.QuotCheck.curvature.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → (E → Diameter.SliceChart.Coeff E) → E → E → E → E → E :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] C p U V W =>
+  (((fderiv ℝ C p) U) V) W + ((C p) U) (((C p) V) W) - ((((fderiv ℝ C p) V) U) W + ((C p) V) (((C p) U) W))
+def Diameter.AngularProof.Intrinsic : {E : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℝ E] →
+      {m : Diameter.MarkedDouble.Mark E} →
+        [FiniteDimensional ℝ E] →
+          [Nontrivial E] → Diameter.MarkedDouble.Angular m → Diameter.MarkedDouble.Schedule → ℝ → Prop :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {m} [FiniteDimensional ℝ E] [Nontrivial E] g b d =>
+  Metric.diam Set.univ = d
+Diameter.ExplicitDisk.intrinsic.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {m : Diameter.MarkedDouble.Mark E} (g : Diameter.MarkedDouble.Angular m) (b : Diameter.MarkedDouble.Schedule)
+  [FiniteDimensional ℝ E] [Nontrivial E] :
+  IsRiemannianManifold (modelWithCornersSelf ℝ E) (Diameter.MarkedDouble.Double E b.L)
+def Diameter.AngularProof.intrinsicMeasure : ℕ → (X : Type) → [MetricSpace X] → ENNReal :=
+fun d X [MetricSpace X] => (MeasureTheory.Measure.hausdorffMeasure ↑d) Set.univ
+Diameter.AngularProof.Common.length_formula.{u_1} {E V : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ E] [Nontrivial E] {I : Type u_1}
+  {marks : I → Diameter.MarkedDouble.Mark E} {paths : (i : I) → Diameter.MarkedDouble.Angular (marks i)}
+  {b : ℕ → Diameter.MarkedDouble.Schedule} {c T : ℝ} (h : Diameter.AngularProof.Common paths V b c T) [Nonempty I]
+  (x y : Diameter.MarkedDouble.Double E Real.pi) :
+  dist ((h.modelHomeo (Diameter.Suspension.D c) ⋯ ⋯) x) ((h.modelHomeo (Diameter.Suspension.D c) ⋯ ⋯) y) =
+    sInf (Diameter.Suspension.costs c x y)

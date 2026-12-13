@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the specific reviewed release of this formalization and the accompanying paper."
+type: software
+title: "Almost maximal diameter and smooth stability in dimension seven — Lean formalization"
+authors:
+  - family-names: Pro
+    given-names: Curtis
+    affiliation: "California State University, Stanislaus"
+keywords:
+  - Lean
+  - Riemannian geometry
+  - smooth stability
+  - homotopy spheres

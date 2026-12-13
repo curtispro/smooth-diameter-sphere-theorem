@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Almost maximal diameter · Lean review</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:76px}body{margin:0;background:#fbfaf6;color:#142c43;font:17px/1.6 system-ui,sans-serif}
+header{background:#122d40;color:white;position:sticky;top:0;z-index:4}
+.bar,main{width:min(100% - 48px,960px);margin:auto}.bar{height:62px;display:flex;align-items:center;gap:16px}
+.bar strong,.eyebrow,.num{font:700 12px/1.4 system-ui,sans-serif;letter-spacing:1.65px;text-transform:uppercase}
+.bar span{font-family:Georgia,serif;font-size:22px;color:#a8e2ce}.bar a{color:#e1f3f0;margin-left:auto;font-weight:600;font-size:15px;text-decoration:none}.bar a:hover{text-decoration:underline}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:normal;line-height:1.12;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(37px,5vw,59px);max-width:875px}h2{font-size:clamp(27px,3.1vw,36px)}
+.eyebrow{color:#086259;margin:38px 0 15px}.author{color:#43596a;margin:18px 0 26px}
+nav{display:flex;flex-wrap:wrap;gap:10px 21px;border-block:1px solid #c6cece;padding:15px 0}
+a{color:#00665f;text-underline-offset:.2em}nav a,.link a{font-size:15px;font-weight:650;text-decoration:none}a:hover{text-decoration:underline}
+article{display:grid;grid-template-columns:56px 1fr;gap:17px;padding:36px 0;border-bottom:1px solid #d1d8d5}
+.num{background:#e2f0eb;color:#116252;width:46px;height:40px;text-align:center;line-height:40px;border-radius:3px}
+.body{min-width:0}p{max-width:78ch;margin:.8em 0}.trail{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:14px}.trail a{font-size:15px}
+summary{font-size:15px;font-weight:600;cursor:pointer}details{background:#f0f3f1;border-left:3px solid #258371;padding:12px 16px;margin:12px 0}
+code,pre,.code{font:14.5px/1.63 'DejaVu Sans Mono',Consolas,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 0}.link a,.trail a{overflow-wrap:anywhere}section{margin:42px 0 55px}footer{padding-bottom:35px;color:#516478;font-size:14px}
+dialog{width:min(1350px,98vw);height:94dvh;max-height:none;max-width:none;border:none;border-radius:9px;color:inherit;padding:0;background:#fafbf8}dialog::backdrop{background:#0f2c3caa}
+dialog[open]{display:flex;flex-direction:column}dialog header{display:flex;align-items:center;min-height:58px;padding:10px 18px;gap:14px}dialog strong{font-size:16px;overflow-wrap:anywhere}button,input{padding:10px 12px;border:1px solid #a6b7bc;font-size:16px;color:#122d40;border-radius:5px;background:white}button{cursor:pointer;font-weight:600}
+#close{margin-left:auto}#find{display:block;width:100%}aside{width:296px;display:flex;flex-direction:column;padding:14px;background:#ecf1ef;border-right:1px solid #d7dcdb}.grid{display:flex;min-height:0;flex:1}
+#files{overflow:auto;flex:1}#files a{display:block;color:#1e4b53;text-decoration:none;overflow-wrap:anywhere;padding:6px 5px;font-size:14px;line-height:1.45}#files a:hover,#files a.sel{background:#d6e7e0}#count{font-size:13px;color:#4f686d;margin:9px 4px}
+#code{flex:1;min-width:0;overflow:auto;padding:12px 0;background:#fff;white-space:pre;tab-size:2}
+.line{display:flex;min-height:1.63em}.line>a{position:sticky;left:0;flex:0 0 55px;color:#75808d;background:#f2f5f6;padding:0 9px 0 0;text-decoration:none;text-align:right;user-select:none}
+.line span{padding:0 12px;flex:1}.line.hot span{background:#fff0c3}.line.hot>a{color:#fff;background:#17665e}
+#code.wrap{white-space:pre-wrap;overflow-wrap:anywhere}.k{color:#11568d}.c{color:#2e745e}.empty{color:#456;line-height:1.5;font-size:15px;max-width:600px;padding:16px;white-space:normal}
+@media(max-width:720px){.bar,main{width:calc(100% - 30px)}.bar{gap:9px}.bar strong{font-size:10px}.bar a{font-size:14px}.eyebrow{line-height:1.6;margin-top:24px}body{font-size:16px}article{grid-template-columns:1fr;gap:13px;padding:25px 0}.num{height:29px;line-height:29px;width:36px}.author{font-size:15px}dialog{height:100dvh;width:100vw;border-radius:0}.grid{flex-direction:column}
+aside{width:100%;height:170px;padding:8px 12px}#count{margin:4px}dialog header{padding:9px 12px;gap:8px}dialog header strong{font-size:13px;line-height:1.3}button{font-size:14px;padding:8px}#code{font-size:14px}.line>a{flex-basis:42px}#files a{font-size:14px;padding:4px 0}pre,code{font-size:13px}details{padding:10px}}
+@media print{header,nav,.trail,dialog{display:none!important}article{break-inside:avoid}details:not([open]){display:none}body{font-size:12pt}}
+</style></head><body>
+<header><div class="bar"><span aria-hidden="true">Σ⁷</span><strong>Lean · Review guide</strong><a href="#Review.lean@1">Browse source</a></div></header>
+<main>
+<div class="eyebrow">Riemannian geometry &nbsp; / &nbsp; 12 December 2026</div>
+<h1>Almost maximal diameter and smooth stability in dimension seven</h1>
+<div class="author">Curtis Pro &nbsp;·&nbsp; California State University, Stanislaus</div>
+<nav aria-label="Jump to"><a href="#a1">Conclusion</a><a href="#a2">Hypothesis</a><a href="#a3">Proposition 1</a><a href="#a4">Proposition 2</a><a href="#a5">Theorem A</a><a href="#a6">Theorem B</a><a href="#run">Verification</a></nav>
+<noscript>The statements below are readable without JavaScript. Use a browser with JavaScript enabled for the offline source viewer.</noscript>
+%%body%%
+<section id="run"><h2>How to check the proof</h2>
+<p>This offline guide displays the source and a sample of the Lean output. To run Lean, extract the source package, install <a href="https://lean-lang.org/install/">elan</a> and Git, and run these commands in the directory that contains <code>lakefile.toml</code>.</p>
+<details open><summary>Lean and Mathlib v4.24.0 · Bash</summary><pre>set -e
+lake exe cache get
+lake build
+lake env lean -DwarningAsError=true Review.lean
+lake env bash replay.sh .lake/build/lib/lean</pre></details>
+<p>The source package contains 238 core proof modules and 6 supplementary proof modules. The replay checked 6,215 distinct declarations using previously compiled objects. The reported dependencies were <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+<p>The paper supplies the smooth classification, the Riemannian volume argument and the geometric identification of the limit, including its Alexandrov curvature and singular points. Verify the mathematical meaning of the definitions separately.</p>
+%%extra%%
+</section>
+<footer>Companion to the review manuscript · TeX SHA-256 prefix 3a5ee0ad17e1b5cc<br>OpenAI’s ChatGPT assisted with the formalization and review materials.</footer>
+</main>
+<dialog id="reader" aria-label="Source viewer"><header><strong id="filename">Source</strong><button id="wrap">Wrap</button><button id="close">Close</button></header>
+<div class="grid"><aside><input type="search" id="find" aria-label="Search names and source text" placeholder="Search files or Lean text"><div id="count" aria-live="polite"></div><div id="files"></div></aside>
+<div id="code" class="code" tabindex="0" aria-label="Source code"></div></div></dialog>
+<script id="sources" type="application/json">%%data%%</script>
+<script>
+const files=JSON.parse(document.getElementById("sources").textContent);
+const $=s=>document.getElementById(s);
+const dialog=$("reader"), view=$("code"), box=$("find");
+let current="",prev="",timer=null;
+const keys=Object.keys(files);
+let index=keys.map(f=>files[f].toLowerCase());
+function elem(tag,cls,txt){const e=document.createElement(tag);e.className=cls;e.textContent=txt;return e}
+function list(){const frag=document.createDocumentFragment(),q=box.value.trim().toLowerCase();let count=0;
+keys.forEach((f,i)=>{const idx=q?index[i].indexOf(q):-1,byName=f.toLowerCase().includes(q);if(!byName&&idx<0)return;
+const no=idx<0?1:index[i].slice(0,idx).split("\n").length;
+const a=elem("a",current==f?"sel":"",f.replace(/^Formal\//,"")+(idx<0?"":" · "+no));
+a.href="#"+f+"@"+no;frag.append(a);count++});
+$("files").replaceChildren(frag);$("count").textContent=count+" files"+(q?" · first match per file":" · select a source")}
+function show(){const h=location.hash.substring(1);let [file,n]=h.split("@");if(!Object.hasOwn(files,file)){prev=location.hash;if(dialog.open)dialog.close();return}
+if(!dialog.open){dialog.showModal();box.value="";view.classList.toggle("wrap",matchMedia("(max-width:720px)").matches);wrapText()}
+const lines=files[file].split("\n");let no=Math.min(lines.length,Math.max(1,Number(n)||1));
+if(current!==file){current=file;const frag=document.createDocumentFragment();
+lines.forEach((s,i)=>{const el=elem("div","line","");let a=elem("a","",i+1);a.href="#"+file+"@"+(i+1);a.title="Line "+(i+1);let txt=elem("span",/^\s*(--|\/-)/.test(s)?"c":/^(theorem|def|structure|namespace|abbrev|#print|#check)\b/.test(s)?"k":"",s);el.append(a,txt);frag.append(el)});
+view.replaceChildren(frag)}
+$("filename").textContent=file+" · L"+no;
+view.querySelector(".hot")?.classList.remove("hot");const at=view.children[no-1];at.classList.add("hot");
+list();view.scrollLeft=0;view.scrollTop+=at.getBoundingClientRect().top-view.getBoundingClientRect().top-42;view.focus({preventScroll:true})}
+function wrapText(){$("wrap").textContent=view.classList.contains("wrap")?"Unwrap":"Wrap"}
+function quit(){dialog.close();history.replaceState(null,"",location.href.split("#")[0]+prev)}
+box.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(list,100)});
+$("wrap").onclick=()=>{view.classList.toggle("wrap");wrapText();show()};
+$("close").onclick=quit;dialog.addEventListener("cancel",e=>{e.preventDefault();quit()});
+window.addEventListener("hashchange",show);show();
+</script></body></html>

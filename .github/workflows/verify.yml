@@ -1,0 +1,30 @@
+name: Check formalization
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  formalization:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          use-mathlib-cache: true
+          use-github-cache: false
+      - name: Print theorem statements, definitions and dependencies
+        run: lake env lean -DwarningAsError=true Review.lean
+      - name: Replay the project declarations in Lean's kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env bash replay.sh .lake/build/lib/lean 2>&1 | tee "$RUNNER_TEMP/kernel.log"
+          grep -Fq "PASS: 6215 declarations" "$RUNNER_TEMP/kernel.log"
+          if grep -Fq "PANIC" "$RUNNER_TEMP/kernel.log"; then exit 1; fi
