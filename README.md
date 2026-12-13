@@ -74,6 +74,6 @@ Identify the commit or release, link to the exact declaration, state the intende
 
 The original draft has TeX SHA-256 `3a5ee0ad17e1b5cc1b8e9baf36f4423a2fddd1dccd5ead6858538e0705910211`. The subsequent draft, before the interval of radii was added, has TeX SHA-256 `a089b777867efd01eeb62e9c38ee8da381ab26dd4d409b48bf348ebb9dc4b707`.
 
-The revised manuscript cites the immutable proof commit. Its TeX hash is recorded in a subsequent documentation commit so that it can include this citation.
+The December 13 manuscript with the strengthened Theorem B cites [proof commit `d672f21866e2`](https://github.com/curtispro/smooth-diameter-sphere-theorem/tree/d672f21866e2bdf274cd2e610c21aaeec4fe4c18). Its TeX SHA-256 is `9a0ceee8894c97dbe10f13417b9cf89c05ec38a2fb7e290197122a6ae8be03b4` (UTF-8, LF line endings, including the final newline). This documentation update records the digest after inserting the citation. The Lean sources and verification outputs are identical to those at the cited revision.
 
 OpenAI's ChatGPT assisted in developing the manuscript, Lean formalization and symbolic calculations. The six files whose names start with `Referee` contain supplementary formal arguments. Their historical names imply no external endorsement.
