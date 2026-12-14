@@ -1,0 +1,2325 @@
+% A self-contained AMS article. Compile with pdfLaTeX twice.
+% The references are included at the end of this file.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.85in,centering]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Almost maximal diameter and smooth stability in dimension seven},
+  pdfauthor={Curtis Pro},
+  pdfsubject={Riemannian geometry},
+  pdfkeywords={sectional curvature, exotic spheres, diameter, smooth stability}
+}
+
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{prop}{Proposition}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem*{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\rd}{g_{\mathrm{rd}}}
+\newcommand{\Hh}{\mathbb H}
+\newcommand{\imH}{\operatorname{Im}\Hh}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\Sec}{sec}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\vol}{vol}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
+
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=10000
+\clubpenalty=10000
+
+\title[Diameter and smooth stability]{Almost maximal diameter\\
+  and smooth stability in dimension seven}
+\author{Curtis Pro}
+\address{California State University, Stanislaus}
+\date{December 13, 2026}
+\subjclass[2020]{53C20, 53C23, 57R60}
+\keywords{Diameter sphere theorem, exotic spheres, positive sectional
+  curvature, diffeomorphism stability}
+
+\begin{document}
+
+\begin{abstract}
+On every smooth homotopy seven-sphere we construct metrics of sectional
+curvature greater than one with any prescribed diameter in $(0,\pi)$.
+For each sufficiently small $c>0$, the spherical suspension of the
+round six-sphere of radius $c$ is a common noncollapsed
+Gromov--Hausdorff limit for all $28$ oriented classes. The diameters
+may follow any prescribed sequence in $(\pi/2,\pi)$ tending to $\pi$.
+In particular, diffeomorphism stability fails in dimension seven.
+The construction rests on a deformation of the round metric on $S^6$
+through positively curved metrics to its pullback by a diffeomorphism
+representing a generator of $\Theta_7$.
+\end{abstract}
+
+\maketitle
+
+\section*{Introduction}\label{sec:introduction}
+
+How much diameter is lost in changing the differentiable structure
+of a sphere?
+
+Normalize the sectional curvature to be at least one. By the diameter
+sphere theorem of Grove and Shiohama~\cite{GS}, a closed connected
+manifold of dimension at least two and diameter greater than $\pi/2$
+is homeomorphic to a sphere. By Bonnet--Myers the diameter is at most
+$\pi$, and equality characterizes the unit sphere up to
+isometry~\cite{Ch}. Does a diameter sufficiently close to $\pi$
+already determine the differentiable structure? This is
+Problem~11 in Grove's survey~\cite{Gr}.
+
+\begin{mainthm}\label{thm:diameter}
+Let $\Sigma$ be a smooth homotopy seven-sphere. Given $0<D<\pi$, there
+is a Riemannian metric $g$ on $\Sigma$ with
+\[
+                    \Sec_g>1,\qquad \diam(\Sigma,g)=D.
+\]
+\end{mainthm}
+
+Thus, under the normalization $\Sec\ge1$, the supremum of the diameters
+on each smooth seven-sphere is $\pi$. Only the standard sphere attains it.
+Taking $D=2\pi/3$ on any exotic seven-sphere gives a counterexample
+to the differentiable diameter sphere theorem.
+
+For the existence question the decisive value is $\pi/2$.
+In a variation on the argument of Grove and Wilhelm~\cite{GW},
+Wilking~\cite[Theorem~1.7 and Corollary~1.8]{Wi} showed that once
+this value is exceeded, the diameter can be made arbitrarily close
+to $\pi$ under the same lower curvature bound. Shrinking the resulting metric then
+gives any prescribed smaller diameter with strict curvature bound.
+Our construction gives some further information about what happens
+as the diameter tends to $\pi$.
+
+Suppose a sequence of closed Riemannian $n$-manifolds with a common
+lower sectional curvature bound converges in the Gromov--Hausdorff
+topology to a compact space of dimension $n$. By Perelman's stability
+theorem~\cite{Ka}, all sufficiently late members are homeomorphic to
+the limit. Must they be diffeomorphic to one another? This is the
+diffeomorphism stability question of Grove and Wilhelm~\cite{GW}
+(cf.~\cite[Question~1.9]{Wi}).
+
+Let $M^n$, $n\ge2$, be closed and connected with $\Sec_M\ge1$ and $\diam M>\pi/2$.
+Grove and Wilhelm~\cite[p.~206]{GW} obtained a common noncollapsed limit of
+metrics on $M$ and $S^n$ with sectional curvatures at least one
+(see~\cite[Theorem~3.8]{Gr} and~\cite[\S5, before Theorem~5.3]{GrP}). Thus
+Theorem~\ref{thm:diameter} already answers the stability question
+in the negative. In Wilking's construction the common limit can be
+taken to be a spherical suspension~\cite[Theorem~1.7 and the discussion
+after Corollary~1.8]{Wi}. Can one prescribe the same round link for
+all the differentiable structures? Write $S^m(c)$ for the round
+$m$-sphere of radius $c$ and $X_c$ for the spherical suspension of
+$S^6(c)$.
+
+\begin{mainthm}\label{thm:stability}
+There exists $c_*\in(0,1/4)$ with the following property. For every
+$0<c\le c_*$ there is a constant $v(c)>0$ such that, for every
+sequence $\pi/2<D_i<\pi$ with $D_i\to\pi$, the $28$ oriented
+homotopy seven-spheres $\Sigma_j$, $j\in\mathbb Z/28$, admit
+metrics $g_{i,j}$ satisfying
+\[
+ \Sec_{g_{i,j}}>1,\qquad
+ \diam(\Sigma_j,g_{i,j})=D_i,\qquad
+ \vol(\Sigma_j,g_{i,j})\ge v(c)
+\]
+for all $i,j$, and
+\[
+       \lim_{i\to\infty}\max_{j\in\mathbb Z/28}
+       d_{\rm GH}\big((\Sigma_j,g_{i,j}),X_c\big)=0 .
+\]
+The space $X_c$ has dimension seven, Alexandrov curvature at least
+one and diameter $\pi$. Its only metric singularities are the two
+suspension points.
+\end{mainthm}
+
+The threshold in~\eqref{eq:link-threshold} depends only on the chosen
+family of paths. For a fixed $c$, the same volume bound works even
+for the first term of every admissible sequence. Our bound
+in~\eqref{eq:band-volume} tends to zero as $c\downarrow0$.
+
+\begin{corollary}
+For each $0<c\le c_*$ and each diameter sequence as in
+Theorem~\ref{thm:stability}, there is a noncollapsing sequence of
+seven-manifolds with these diameters and sectional curvatures greater
+than one converging to $X_c$ in which each of the fifteen
+diffeomorphism types of homotopy seven-spheres occurs infinitely often.
+\end{corollary}
+
+\begin{proof}
+Index the oriented classes by powers of a generator of
+$\Theta_7\cong\mathbb Z/28$ and take $j_i=i\bmod 28$ in
+Theorem~\ref{thm:stability}. Reversing orientation changes $j$ to
+$-j$ (cf.~\cite{KM,GZ}). The only fixed classes are $0$ and $14$.
+The remaining $26$ classes give thirteen pairs. Thus every tail
+contains the standard sphere and all fourteen exotic spheres.
+\end{proof}
+
+Where, then, do the spheres differ? For each $i$ remove an open
+metric ball of radius $r_i$ about one pole from each of the $28$
+spheres. We can take $r_i\to0$ and have all the resulting Riemannian
+manifolds with boundary isometric for fixed $i$. At the other pole
+even the fillings agree. Both singularities of the limit have
+codimension seven, outside the range of~\cite[Theorem~C]{PW}.
+
+We begin one dimension lower. Write a homotopy
+seven-sphere as two disks attached by a diffeomorphism $\sigma$
+of $S^6$. Can the round metric be joined to its pullback by $\sigma$
+through positively curved metrics on the fixed $S^6$? For a generator
+of $\Theta_7$ we give such a deformation. We then carry it out on the distance spheres about
+one pole, in an annulus as small as we please. The meridians keep
+their prescribed length.
+
+In their preprint He, Liu and Yau~\cite[Theorem~1.1]{HLY} announce
+positive sectional curvature on every homotopy seven-sphere. We use
+their ideas of taking two quotients of a connection metric and
+varying the fiber radius over a round cap. Here we interpolate the
+connections on a fixed bundle over $S^6$ and obtain estimates uniform
+along that interpolation. We prove the required estimates below, so
+neither theorem depends on a result of that preprint. Liu, Liu and Yau
+\cite[Corollary~5.2 and the paragraph following it]{LLY} treat
+families of compatible attaching maps. Over an interval they obtain
+a path on a fixed glued sphere without prescribing its end metrics.
+Here we need two prescribed round metrics on the \emph{attaching}
+sphere in order to close up smoothly at the two poles.
+
+After the reduction in Section~\ref{sec:reduction}, we construct
+the path in Sections~\ref{sec:marking}--\ref{sec:profiles} and
+the metrics on the doubles in Sections~\ref{sec:double}--\ref{sec:stability}.
+Appendix~\ref{app:signs} gives local calculations.
+Appendix~\ref{app:formal} explains the Lean formalization~\cite{Pro}.
+For the marked doubles it checks the path, the construction of
+metrics with prescribed diameter and the convergence to the space
+defined by the distance formula, with a lower bound for Hausdorff
+measure. The identification of the smooth types, the interpretation
+of the limit as a suspension, its Alexandrov geometry and singular
+points, the Riemannian volume estimate and the fifteen-type corollary
+are arguments in this paper. The formal counterexamples take the
+exoticity of one specified double as an explicit hypothesis.
+
+\medskip
+\noindent\textbf{AI disclosure.} The author used OpenAI's ChatGPT
+in developing the manuscript, the Lean formalization and the symbolic
+calculations. The author takes full responsibility for all mathematical
+arguments.
+
+\section{The two constructions}\label{sec:reduction}
+
+Let $\rd$ be the metric of curvature one on the unit sphere.
+For a diffeomorphism $\sigma$ of $S^m$, denote by $\Sigma_\sigma$
+the manifold obtained from two copies of $D^{m+1}$ by identifying
+$x$ on the first boundary with $\sigma(x)$ on the second. If $\sigma$
+preserves orientation we give the disks opposite orientations.
+
+Let $\sigma_0$ be Dur\'an's diffeomorphism of $S^6$~\cite{Du},
+with the convention of~\cite{DPR} given in
+\eqref{eq:dpr} below. Throughout the first construction we keep
+the parametrization of the sphere fixed.
+
+\begin{prop}\label{path}
+For $\sigma=\sigma_0$ there is a smooth path $h_u$, $0\le u\le1$,
+of metrics on $S^6$, constant near the ends, satisfying
+\begin{equation}\label{marked}
+ h_0=\rd,\qquad h_1=\sigma^*\rd,\qquad
+ \Sec_{h_u}>0\quad(0\le u\le1).
+\end{equation}
+\end{prop}
+
+The passage from this deformation to a metric on the double is
+independent of the dimension in which the attaching map arises.
+
+\begin{prop}\label{diameter}
+Suppose $\sigma$ is a diffeomorphism of $S^m$, $m\ge2$, and there is
+a smooth path of metrics on $S^m$ satisfying~\eqref{marked}. For each
+$k>1$ there is a metric on $\Sigma_\sigma$ with sectional curvature
+greater than one and diameter $\pi/k$.
+
+For any finite family of such paths in dimension $m$ there is a
+$c_*\in(0,1/4)$ such that, for each fixed $0<c\le c_*$, the metrics
+can be chosen for all $k>1$ to converge as $k\downarrow1$ to the
+spherical suspension of $S^m(c)$, uniformly over the family.
+For $1<k\le2$ their volumes have a common positive lower bound
+$v_m(c)$.
+\end{prop}
+
+Proposition~\ref{diameter} allows a reparametrization at the endpoints.
+We keep constant end intervals in Proposition~\ref{path} so that
+successive paths can be joined smoothly.
+
+\begin{proof}[Proof of Theorem~\ref{thm:diameter} assuming the propositions]
+By Dur\'an, P\"uttmann and Rigas~\cite[arXiv version, \S4, proof of Theorem~1]{DPR},
+the manifolds $\Sigma_{\sigma_0^j}$, $0\le j<28$, represent the elements
+of $\Theta_7$ (see also~\cite{KM}). We orient the first disk as usual
+and the second oppositely, and call the class of $\Sigma_{\sigma_0}$
+the generator $1$. For $j>0$ let $h_u$ be the path of
+Proposition~\ref{path} and juxtapose
+\[
+        h_u,\quad \sigma_0^*h_u,\quad \ldots,\quad
+                        (\sigma_0^{j-1})^*h_u
+\]
+in this order. Consecutive
+end metrics agree, and the paths are constant near the joins.
+After rescaling the parameter we obtain~\eqref{marked} for
+$\sigma=\sigma_0^j$. For $j=0$ take the constant path. Now apply
+Proposition~\ref{diameter} with $k=\pi/D$.
+\end{proof}
+
+Here is the order of choices in the two constructions. In the first
+row $R=\pi/3$, $m=\sin R$ and the cutoff functions are fixed first.
+In the second row $m$ denotes the dimension of the angular sphere.
+The family of paths is fixed before choosing $\kappa,K$.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ll@{}}
+\hline
+Proposition~\ref{path} &
+ $B_0,B_1\to C\to A\to D_0\to\delta\to\ell,L\to\eps$ \\
+Proposition~\ref{diameter} &
+ $\kappa,K\to t_0,\alpha\to T,c_*\to c\to M(c,k)\to\lambda(c,k)$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{A deformation of the quotient metric}\label{sec:marking}
+
+The diffeomorphism with which we shall be concerned preserves the
+orbits of an $S^3$-action. On any one orbit it is given pointwise by
+an element of $S^3$ depending smoothly on the point. This description
+suggests passing to $S^6\times S^3$. A gauge transformation of the
+trivial principal bundle will descend under a second projection to
+the attaching diffeomorphism. We can join the product connection to
+its transform by a line segment.
+
+\subsection{The attaching map}
+Write $S^6=S(\imH\oplus\Hh)$, and let $S^3$ act by simultaneous
+conjugation in the two factors. We use the construction of
+Dur\'an~\cite{Du}, with the convention of Dur\'an, P\"uttmann and
+Rigas~\cite[arXiv version, \S4]{DPR} for the attaching map and its powers.
+For $x=(p,w)$ this gives
+\begin{equation}\label{eq:dpr}
+ \sigma_0(x)=b(x)^{-1}\cdot x,\qquad
+ b(p,w)=
+ \begin{cases}
+     w\exp(\pi p)w^{-1},&w\ne0,\\
+     -1,&w=0.
+ \end{cases}
+\end{equation}
+Here $q\cdot(p,w)=(qpq^{-1},qwq^{-1})$. For the distinction
+between this action and one-sided multiplication see~\cite[\S2.2]{FLZ}.
+In particular $b(q\cdot x)=qb(x)q^{-1}$. For $p\ne0$ we can also write
+\[
+ b(p,w)=-\exp\left(-\frac{\pi w p\bar w}{|p|(1+|p|)}\right).
+\]
+Indeed, split $\pi p$ into $\pi p/|p|$ and its commuting remainder and
+use $1-|p|=|w|^2/(1+|p|)$. This proves smoothness at $w=0$.
+
+We wish to keep the connection trivial off a round cap about $S=(0,-1)$.
+Put $N=(0,1)$, $R=\pi/3$, $h_*=1-\cos(R/2)$ and $h_N(x)=1+\operatorname{Re}w$.
+Take for $\zeta$ the smooth nondecreasing cutoff of Section~\ref{sec:profiles}, equal to zero on
+$(-\infty,0]$ and to one on $[1,\infty)$. For $0\le z\le1$ set
+\[
+ d=z\zeta(2h_N/h_*-1),\qquad
+ C_z(x)=\frac{(1-d)x+dN}{|(1-d)x+dN|},\qquad \beta_z=b\circ C_z .
+\]
+The square of the denominator is $(1-2d)^2+2d(1-d)h_N$. For $h_N\le h_*/2$
+it is one and otherwise it is at least $h_N/2\ge h_*/4$, as is seen by
+minimizing in $d$. Each $C_z$ is equivariant since $N$ is fixed and
+$h_N$ is invariant. In particular $\beta=\beta_1$ is identically one
+where $h_N\ge h_*$, and its differential vanishes there, including at the
+boundary.
+
+Observe that for any smooth equivariant map $b'\colon S^6\to S^3$ one has
+$b'(b'(x)^{\pm1}\cdot x)=b'(x)$. Thus the maps
+$x\mapsto b'(x)^{\pm1}\cdot x$ are inverse to one another. Taking
+$b'=\beta_z$ we see that
+\[
+                 \sigma_z(x)=\beta_z(x)^{-1}\cdot x
+\]
+is an isotopy from $\sigma_0$ to $\sigma=\sigma_1$. The latter is
+the identity off the cap of radius $R/2$. Since it agrees with the
+identity on a nonempty open set of the connected sphere, it preserves
+orientation. The same holds for $\sigma_0$ by isotopy. Equivariance
+also gives $b(\sigma_0 x)=b(x)$, whence
+$\sigma_0^j(x)=b(x)^{-j}\cdot x$. Simultaneous conjugation
+commutes with each of these maps and extends linearly over both
+disks. Its kernel is $\{\pm1\}$, so each double carries an effective
+$\mathrm{SO}(3)$-action. Proposition~\ref{diameter} requires no
+equivariance.
+
+\subsection{The meridians}
+The distance $L$ between $N$ and $S$ in the auxiliary base metric
+will be chosen quite large. We describe explicitly how the metrics
+for varying $L$ are to be placed on our fixed sphere. Write $\rho$
+for meridian distance from $S$, and $s=L-\rho$ for meridian distance
+from $N$. For $L>\pi/2$ use the parametrization
+\[
+ (\rho,y)\longmapsto\cos\phi(\rho)S+\sin\phi(\rho)y,\qquad
+                         y\in S^5\subset S^\perp .
+\]
+Here $\phi(0)=0$, $\phi(L)=\pi$, and $\phi$ is increasing and equal to
+$\rho$ for $\rho\le R$. More particularly, put
+\[
+ \psi(\rho)=1-\eta\big((\rho-\pi/3)/(\pi/3)\big),\qquad
+ \eta(t)=\zeta(4t-1),\qquad I_\psi=\int_0^L\psi(\rho)\dd\rho,
+\]
+and take
+\[
+        \phi'=\psi+b_0(1-\psi),\qquad
+        b_0=\frac{\pi-I_\psi}{L-I_\psi}.
+\]
+Indeed $\psi$ decreases from one to zero on $[5\pi/12,\pi/2]$, so
+$I_\psi\le\pi/2$ and $b_0>0$. In exponential coordinates at either
+pole the change of variable is simply a dilation. On
+$y\in S(\imH\oplus\imH)$ the action is again by simultaneous
+conjugation. Since $h_N=1-\cos\phi(\rho)$, the entire deformation of the
+connection takes place where $\rho\le R/2$, independently of $L$.
+
+\subsection{The two submersions}\label{sec:submersions}
+We use the two commuting free actions of He, Liu and Yau
+\cite[\S2.4]{HLY} in a single trivialization over $S^6$. On
+$S^6\times S^3$ they are
+\[
+      (x,v)q=(x,vq),\qquad q\star(x,v)=(q\cdot x,qv).
+\]
+The corresponding projections are
+\[
+               \pi_B(x,v)=x,\qquad P(x,v)=v^{-1}\cdot x.
+\]
+In both cases $x\mapsto(x,1)$ is a section. For the second projection
+the product trivialization $(P(x,v),v)$ has inverse $(y,v)\mapsto(v\cdot y,v)$.
+
+Let $Q$ denote the Euclidean metric on $\imH$, extended to a
+bi-invariant metric on $S^3$. For radial functions $F,r$ to be
+determined, write $g_B=ds^2+F^2 g_{S^5}$. On this fixed bundle
+we interpolate linearly between the trivial connection and its
+transform by $\beta$. In the section $v=1$ and on the total space,
+respectively, the forms are $A_u$ and $\omega_u$, where
+\[
+ \xi=\beta^{-1}d\beta,\qquad A_u=u\xi,\qquad
+ \omega_u=v^{-1}A_uv+v^{-1}dv,\qquad 0\le u\le1.
+\]
+For $G_u=g_B+r^2Q(\omega_u,\omega_u)$, the projection $\pi_B$ is a
+Riemannian submersion with horizontal distribution $\ker\omega_u$.
+The right action preserves $G_u$ by $\Ad$-invariance. Equivariance
+gives $q^*A_u=\Ad_q A_u$ for constant $q$, so the star action preserves
+$\omega_u$ and hence $G_u$. Denote the resulting metric on the second
+quotient by $k_u$.
+
+\begin{lemma}\label{lem:endpoint}
+For any smooth choices of the base metric and positive fiber radius as
+above, the family $k_u$ on the fixed $S^6$ is smooth and
+$k_1=\sigma^*k_0$.
+\end{lemma}
+
+\begin{proof}
+The bundle automorphism $\Psi(x,v)=(x,\beta(x)v)$ commutes with the
+star action. Since $(\beta v)^{-1}d(\beta v)=\omega_1$, we have
+$\Psi^*G_0=G_1$. On taking the second quotient the induced isometry is
+precisely $\sigma$. Indeed $\beta(P(x,v))=v^{-1}\beta(x)v$, whence
+\[
+       P\Psi(x,v)=v^{-1}\beta(x)^{-1}\cdot x=\sigma P(x,v).
+\]
+
+For later use we compute the inverse metric. At $(x,1)$ let
+$K\colon\imH\to T_xS^6$ be the infinitesimal action. Write
+$Z=\upsilon+A_uX$ for $(X,\upsilon)\in T_{(x,1)}(S^6\times S^3)$. In the
+variables $(X,Z)$ the squared norm is $|X|^2+r^2|Z|^2$ and
+\[
+             dP(X,\upsilon)=X-K\upsilon=(I+KA_u)X-KZ .
+\]
+Pullback under a Riemannian submersion preserves the norm of a
+covector. Consequently, writing stars for dual maps, we have
+\[
+ k_u^{-1}(\nu,\nu)=|\nu+A_u^*K^*\nu|^2_{g_B^{-1}}
+                          +r^{-2}|K^*\nu|^2_{Q^{-1}} .
+\]
+If the second summand vanishes, the first is $|\nu|^2$. Thus we
+may invert this smooth positive definite tensor even where the
+dimension of the conjugation orbit changes.
+\end{proof}
+
+\begin{remark}
+The horizontal space of $P$ need not project isomorphically under
+$\pi_B$. In fact, differentiation of the equivariance of $\beta$ gives
+\[
+               I+A_uK=(1-u)I+u\Ad_{\beta^{-1}} .
+\]
+As $\rho$ runs from $0$ to $R/2$ along $(i\sin\rho,-\cos\rho)$,
+its image under $C_1$ runs from $S$ to $N$ in the same semicircle.
+It passes through $(i/2,-\sqrt3/2)$, where $b=i$. At the corresponding
+preimage, with $u=1/2$, the displayed endomorphism annihilates $j$ and
+$k$. The tangent vectors to the star orbit in the split coordinates
+are $(K\upsilon,(I+A_uK)\upsilon)$. Thus the plane spanned by $(0,j),(0,k)$
+is at once horizontal for $P$ and vertical for $\pi_B$. This accounts
+for the need to control all the planes over the cap.
+\end{remark}
+
+\section{Curvature of the quotient}\label{sec:cap-curvature}
+
+The two submersions play rather different roles. We use $\pi_B$ to compute
+the curvature of $G_u$, and $P$ to pass to $k_u$. In view of the behavior
+of the horizontal spaces of $P$ described in
+Section~\ref{sec:submersions}, we shall arrange that \emph{all} two-planes
+over the support of the connection have positive curvature.
+
+We adapt the cap estimate of He, Liu and Yau
+\cite[Proposition~3.1]{HLY} to the whole segment of connections
+$A_u=u\beta^{-1}d\beta$, keeping all constants independent of $u$.
+We give the calculation below. On the closed round cap
+$E=\{\rho\le R\}$ about $S$ put
+\[
+ z=\cos\rho,\qquad r=\sqrt\eps\exp(\eps A z/2),\qquad \theta=d\log r ,
+\]
+where $A,\eps>0$. We shall retain these data on a cap extending strictly
+beyond $\rho=R/2$. The advantage of the height function $z$ is that its
+Hessian is negative definite on the entire cap. This will provide the
+curvature we need on mixed planes.
+
+The curvature form of the principal connection, written first in the
+section $v=1$ and then at $(x,v)$, is
+\[
+ \bar\Omega=dA_u+A_u\wedge A_u=u(u-1)\xi\wedge\xi,
+ \qquad \Omega=\Ad_{v^{-1}}\bar\Omega .
+\]
+Indeed, $d\xi=-\xi\wedge\xi$ follows by differentiating $\beta^{-1}d\beta$,
+where $(\xi\wedge\xi)(X,Y)=[\xi(X),\xi(Y)]$. Denote by $\nabla^{\rm ad}$ the covariant
+derivative given by the round metric and the adjoint connection
+$d+[A_u,\cdot]$. More explicitly, at $(x,v)$ we use
+\[
+ (\nabla^{\rm ad}_i\Omega)(x,v)=\Ad_{v^{-1}}\big(\nabla^B_i\bar\Omega
+                     +[A_u(x_i),\bar\Omega]\big)(x).
+\]
+Fix bounds $B_0,B_1$ for $|\Omega|,|\nabla^{\rm ad}\Omega|$ on unit
+arguments, respectively. These exist by compactness of the unit sphere
+bundles over the closed cap and of the interval $0\le u\le1$. In particular,
+we are free to choose $A,\eps$ and the meridian length $L$ after fixing
+$B_0,B_1$.
+
+For vector fields we use the conventions
+\begin{align*}
+ R(U,V)W&=\nabla_U\nabla_VW-\nabla_V\nabla_UW-\nabla_{[U,V]}W,\\
+ \Bcal(U,V,Z,W)&=\langle R(U,V)W,Z\rangle .
+\end{align*}
+Thus $\Bcal(U,V,U,V)$ is the sectional numerator. We also regard $\Bcal$
+as a symmetric form on bivectors.
+
+Recall that for basic horizontal lifts $X,Y$ of $x,y$ under a Riemannian
+submersion, O'Neill's formula reads
+\begin{equation}\label{oneill}
+ \Bcal_B(x,y,x,y)=\Bcal_{\rm total}(X,Y,X,Y)+\tfrac34|[X,Y]^V|^2 .
+\end{equation}
+For completeness, the Koszul formula gives
+$\nabla_XY=(\nabla_x y)^H+\mathcal A_XY$ with
+$\mathcal A_XY=[X,Y]^V/2$, since the inner product of basic fields is
+constant on fibers and the bracket of a basic and a vertical field is
+vertical. Hence for vertical $W$,
+\[
+ \langle\nabla_YW,X\rangle=\langle\nabla_WY,X\rangle
+ =-\langle W,\mathcal A_YX\rangle .
+\]
+In the three terms of $\langle R(X,Y)Y,X\rangle$ the corrections to
+the corresponding terms on the base are therefore $0$,
+$-|\mathcal A_XY|^2$ and $-2|\mathcal A_XY|^2$, respectively. This proves
+\eqref{oneill}, since any horizontal pair at a point admits local basic
+extensions.
+
+\subsection{The principal submersion}
+
+In the following calculation horizontal and vertical refer to $\pi_B$.
+Let $X_i$ be the horizontal lifts of an orthonormal frame $x_i$ on the
+base, normal at the point in question. For an orthonormal basis $e_a$ of
+$\imH$ write $[e_a,e_b]=c_{ab}^d e_d$ and put $E_a=r^{-1}e_a^\#$.
+The structure constants are totally alternating. We sum over repeated
+indices and write $\theta_i=\theta(x_i)$. The fiber component of $X_i$ is
+$-A_u(x_i)v$, whereas $e_a^\#=ve_a$ is left invariant on each fiber.
+Since the horizontal lifts are invariant under the principal right action,
+we obtain
+\begin{align*}
+ [X_i,X_j]^V&=-r\Omega_{ij}^a E_a,& [X_i,E_a]&=-\theta_i E_a,\\
+ [E_a,E_b]&=r^{-1}c_{ab}^d E_d,& E_a\Omega_{ij}^b&=-r^{-1}c_{ad}^b\Omega_{ij}^d .
+\end{align*}
+The first equality follows by evaluating $d\omega_u$ on the lifts, and
+the last by differentiating $\Ad_{v^{-1}}$. Differentiating
+$v^{-1}\bar\Omega v$ along a horizontal curve, where $v'=-A_u(x')v$,
+introduces the commutator with $A_u(x')$. Thus at the chosen point
+$X_i\Omega_{jk}^a=(\nabla^{\rm ad}_i\Omega)_{jk}^a$.
+
+The Koszul formula now yields
+\begin{align*}
+ \nabla_{X_i}X_j&=(\nabla^B_{x_i}x_j)^H-\tfrac r2\Omega_{ij}^aE_a,
+ &\nabla_{X_i}E_a&=\tfrac r2\Omega_{ij}^a X_j,\\
+ \nabla_{E_a}X_i&=\tfrac r2\Omega_{ij}^a X_j+\theta_i E_a,
+ &\nabla_{E_a}E_b&=\tfrac1{2r}c_{ab}^dE_d-\delta_{ab}\theta_iX_i .
+\end{align*}
+The fibers are round of radius $r$, with second fundamental form
+$-\langle\cdot,\cdot\rangle\theta^\sharp$. By \eqref{oneill} and the
+Gauss equation the curvatures of a horizontal plane with orthonormal
+basis $X,Y$ and of a vertical plane are, respectively,
+\[
+ 1-\tfrac34r^2|\Omega(X,Y)|^2,\qquad r^{-2}-|\theta|^2 .
+\]
+
+\subsection{Mixed components}
+
+Write $T_{ijkl}=\langle R(X_i,X_j)X_k,X_l\rangle$, replacing $X_i$
+by $E_a$ for a vertical index $a$, and similarly in the other slots.
+The last two arguments are thus in the opposite order from those of
+$\Bcal$. For the component $T_{iabj}$ the $X_j$-coefficients of
+\[
+ \nabla_{X_i}\nabla_{E_a}E_b,\quad
+ \nabla_{E_a}\nabla_{X_i}E_b,\quad \nabla_{[X_i,E_a]}E_b
+\]
+are, in order,
+\begin{align*}
+ &\tfrac14 c_{ab}^d\Omega_{ij}^d-\delta_{ab}(\nabla^B_i\theta)_j,\\
+ &\tfrac12 c_{ab}^d\Omega_{ij}^d-\tfrac{r^2}4\Omega_{ik}^b\Omega_{jk}^a,\\
+ &\delta_{ab}\theta_i\theta_j .
+\end{align*}
+Here we used $-c_{ad}^b=c_{ab}^d$ in the second line. Since
+$\nabla^B\theta+\theta\otimes\theta=\Hess r/r$, we get
+\begin{equation}\label{mix}
+ T_{iabj}=-\delta_{ab}\,\Hess_{ij}r/r+
+ \tfrac{r^2}4\Omega_{ik}^b\Omega_{jk}^a-\tfrac14 c_{ab}^d\Omega_{ij}^d .
+\end{equation}
+The first Bianchi identity and skew symmetry give
+$T_{ijab}=T_{jabi}-T_{iabj}$.
+
+The $E_c$-coefficients of the same three terms are
+\[
+ -\tfrac{\theta_i}{2r}c_{ab}^c+\tfrac r2\delta_{ab}\theta_k\Omega_{ik}^c,
+ \qquad \tfrac r2\delta_{ac}\theta_k\Omega_{ik}^b,\qquad
+ -\tfrac{\theta_i}{2r}c_{ab}^c .
+\]
+In particular, the terms with a factor $1/r$ cancel. Finally the
+$E_a$-coefficient of $\nabla_{X_i}\nabla_{X_j}X_k$ is
+$-\tfrac r2((\nabla^{\rm ad}_i\Omega)_{jk}^a+\theta_i\Omega_{jk}^a)$, since the base
+connection coefficients vanish at the point and their derivatives multiply
+horizontal fields. Interchanging $i,j$ gives the other iterated derivative.
+The $E_a$-coefficient of $\nabla_{[X_i,X_j]}X_k$ is
+$-r\Omega_{ij}^a\theta_k$. We have therefore obtained
+\begin{align}
+ T_{iabc}&=\tfrac r2\theta_k(\delta_{ab}\Omega_{ik}^c-\delta_{ac}\Omega_{ik}^b),
+ \label{v3}\\
+ T_{ijka}&=-\tfrac r2\big((\nabla^{\rm ad}_i\Omega)_{jk}^a-(\nabla^{\rm ad}_j\Omega)_{ik}^a+
+  \theta_i\Omega_{jk}^a-\theta_j\Omega_{ik}^a\big)\notag\\
+ &\qquad{}+r\theta_k\Omega_{ij}^a .\label{v1}
+\end{align}
+
+\subsection{Positive curvature on the cap}\label{sec:cap-positivity}
+
+As the fibers shrink, the bracket term in \eqref{mix} need not tend to
+zero. The mixed sectional curvatures, on the other hand, are of order
+$\eps$. The point is that for a decomposable bivector the coefficient
+of the troublesome term is also the product of the coefficients of
+the horizontal and vertical bivectors. We may thus use the large
+vertical curvature to control this term.
+
+On a two-plane in the total space diagonalize the quadratic form given
+by the squared length of the horizontal projection. The two vectors of
+the resulting orthonormal basis have orthogonal horizontal and hence
+also orthogonal vertical components. We may therefore write them as
+\[
+ a_1 e+v_1 p,\qquad a_2 f+v_2 q,\qquad
+ a_i,v_i\ge0,\qquad a_i^2+v_i^2=1 ,
+\]
+where $e,f$ are orthonormal horizontal vectors and $p,q$ orthonormal
+vertical vectors. Since the respective dimensions are six and three,
+we can complete either pair if one or both projections vanish. Identify
+unit vertical vectors with unit elements of $\imH$ by means of the
+frame $E_a$.
+
+Writing $ef$ for $e\wedge f$, and similarly for the other bivectors,
+we obtain
+\[
+ (a_1 e+v_1 p)\wedge(a_2 f+v_2 q)=H\,ef+M_1\,eq+M_2\,pf+W\,pq ,
+\]
+where $H=a_1a_2$, $M_1=a_1v_2$, $M_2=v_1a_2$ and $W=v_1v_2$. In particular,
+\begin{equation}\label{minors}
+ M_1M_2=HW,\qquad H^2+M_1^2+M_2^2+W^2=1 .
+\end{equation}
+
+Set
+\[
+ C=2(1+B_0+B_1+B_0^2),\qquad A=4(8C^2+3),\qquad D_0=AB_0 .
+\]
+
+\begin{lemma}\label{lem:southern-cap}
+Give $E=\{\rho\le R=\pi/3\}$ the unit round metric $g_B$.
+Here $z=\cos\rho\ge1/2$ and $\Hess z=-zg_B$. For the connections
+$A_u$ of Section~\ref{sec:submersions}, let $B_0,B_1$ bound
+$|\Omega|,|\nabla^{\rm ad}\Omega|$ on unit arguments uniformly in
+$u$, and take $C,A,D_0$ as above. Set $r=\sqrt\eps\exp(\eps Az/2)$
+with $\eps>0$ satisfying
+\begin{equation}\label{small}
+ C\eps\le1/4,\qquad \eps A^2\le4,\qquad 4\eps(16C^2+2D_0^2)\le1 .
+\end{equation}
+For every $u\in[0,1]$, the metric $G_u$ over $E$ and its quotient
+$k_u$ on $E$ have sectional curvature at least $\eps$, including
+at the pole and at the boundary of the cap.
+\end{lemma}
+
+\begin{proof}
+Since $C\ge2$, we have $A\ge140$. Thus \eqref{small} gives
+$\eps\le\eps A\le 4/A\le1/35<1/4$.
+We estimate $\Bcal$ on the four bivectors above. Since $1/2\le z\le1$,
+$|dz|\le1$ and $e^x\le(1-x)^{-1}$ for $0\le x<1$, we have
+$r^2\le4\eps/3$ and $|\theta|\le\eps A/2$. The diagonal terms for
+$ef$ and $pq$ are thus bounded below by $1-C\eps$ and $1/(2\eps)$.
+For either mixed term recall that $\Hess z=-zg_B$, as is seen by
+restricting $z$ to unit speed great circles. For unit horizontal $X$ and
+unit vertical $Z$, the bracket term in \eqref{mix} vanishes and we find
+\begin{align*}
+ \Bcal(X,Z,X,Z)&=-\Hess r(X,X)/r+
+        \tfrac{r^2}4 |\langle\Omega(X,\cdot),Z\rangle|^2\\
+ &\ge \tfrac{\eps A}2 z-\tfrac{\eps^2 A^2}4\,dz(X)^2
+ \ \ge\ \eps(A/4-\eps A^2/4).
+\end{align*}
+
+The six remaining entries satisfy the following absolute bounds.
+\[
+\begin{array}{lll}
+ \text{Bivectors}&\multicolumn{2}{l}{\text{Upper bound}}\\[2pt]\hline
+ ef,eq\ \text{and}\ ef,pf & r(B_1+3|\theta|B_0)/2 & \le C\sqrt\eps\\
+ eq,pq\ \text{and}\ pf,pq & r|\theta| B_0/2 & \le D_0\eps^{3/2}\\
+ eq,pf & r^2B_0^2/4+B_0/2 & \le C\\
+ ef,pq & 2(r^2B_0^2/4+B_0/2)& \le C
+\end{array}
+\]
+Indeed, in the first row a horizontal index is repeated, so one
+differentiated term of \eqref{v1} vanishes by skew symmetry. In the
+second row a vertical index is repeated in \eqref{v3}. In the third
+row the Hessian term of \eqref{mix} vanishes since $p\perp q$.
+The contraction of the two curvature forms is bounded by $B_0^2$ by
+duality, and $|[p,q]|\le2$ since the bracket is twice the cross product.
+The last row follows by Bianchi. More precisely, putting
+$J=\langle[p,q],\Omega(e,f)\rangle$, the bracket contributions to
+$\Bcal(ef,pq)$ and $\Bcal(eq,pf)$ are $-J/2$ and $-J/4$, respectively.
+By \eqref{minors} their total contribution is $-3HWJ/2$.
+
+For each $j=M_1,M_2$ we use
+\begin{align*}
+ 2C\sqrt\eps Hj&\le H^2/8+8C^2\eps j^2,\\
+ 2D_0\eps^{3/2}jW&\le \eps j^2+D_0^2\eps^2 W^2 .
+\end{align*}
+The absolute value of the sum of the two remaining cross terms is at most
+\[
+ 2C(HW+M_1M_2)=4CHW\le H^2/4+16C^2W^2 .
+\]
+Thus the coefficients of $H^2$, $M_1^2+M_2^2$ and $W^2$ in our lower
+bound are, respectively,
+\begin{align*}
+ &1/2-C\eps,\qquad \eps(A/4-\eps A^2/4-8C^2-1),\\
+ &1/(2\eps)-16C^2-2D_0^2\eps^2 .
+\end{align*}
+By the choice of $A$ and \eqref{small}, the sectional curvature is at least
+\[
+ H^2/4+\eps\big(M_1^2+M_2^2\big)+W^2/(4\eps)\ \ge\ \eps ,
+\]
+where the last inequality follows from \eqref{minors} and $\eps\le1/4$.
+Conjugation preserves $\rho$, so $P^{-1}(E)=\pi_B^{-1}(E)$.
+Each two-plane in the quotient over $E$ lifts isometrically to a
+$P$-horizontal plane there. This lift can be vertical for $\pi_B$,
+as in Section~\ref{sec:submersions}. The estimate just proved covers
+all such lifts, and \eqref{oneill} for $P$ gives the same lower
+bound on the quotient. At the edge of $E$ we compute curvature
+using the smooth extension of the round model across $\rho=R$.
+\end{proof}
+
+\subsection{The region with product connection}\label{sec:product}
+
+Off the support of $A_u$, the metric on the regular part of the total
+space is doubly warped,
+\[
+ ds^2+F^2g_{S^5}+r^2g_{S^3}.
+\]
+Here some sectional curvatures may well be negative. We shall only
+need positivity on the planes perpendicular to the star orbits.
+The criterion below adapts~\cite[Lemma~5.2]{HLY} to allow either
+sign of $F'$.
+
+\begin{lemma}\label{lem:product-region}
+Suppose $A_u$ vanishes on a neighborhood of a point with $0<s<L$.
+Writing $x_+=\max(x,0)$ and taking derivatives with respect to $s$,
+assume that at this point
+\begin{equation}\label{loss}
+ \frac{-F''}F>\frac{4F^2(r'')_+}{r^3},\qquad
+ \frac{1-(F')^2}{F^2}>\frac{8F(F'r')_+}{r^3},\qquad |r'|<1 .
+\end{equation}
+Then $k_u$ has positive sectional curvature at the corresponding
+point of the quotient.
+\end{lemma}
+
+\begin{proof}
+By invariance we may work at $(x,1)$. Use orthonormal components in the
+radial, angular and group directions. For $y=(p,z)$ on the unit angular
+sphere let $K_y:\imH\to T_yS^5$ denote the infinitesimal conjugation
+action. Then
+\[
+ |K_y\upsilon|^2=|[\upsilon,p]|^2+|[\upsilon,z]|^2
+ \le 4|\upsilon|^2(|p|^2+|z|^2)=4|\upsilon|^2 .
+\]
+The orbit directions are $(0,FK_y\upsilon,r\upsilon)$, so their orthogonal
+complement is the graph
+\[
+ (a,X,TX),\qquad T=-(F/r)K_y^*,\qquad \|T\|\le 2F/r .
+\]
+This description works for every rank of $K_y$.
+
+To compute the curvature, write $f_1=F,f_2=r$ and $\partial_s$ for the radial field.
+If $X_i,Y_i$ are lifts from the $i$th factor independent of $s$, with
+$g_i$ the corresponding unit sphere metric, the Koszul formula gives
+\begin{align*}
+ \nabla_{\partial_s}\partial_s&=0,& \nabla_{\partial_s} X_i=\nabla_{X_i}\partial_s&=(f_i'/f_i)X_i,\\
+ \nabla_{X_i}Y_i&=\nabla^i_{X_i}Y_i-f_if_i' g_i(X_i,Y_i)\partial_s,
+ &\nabla_{X_i}Y_j&=0\quad(i\ne j).
+\end{align*}
+In particular, $R(X_i,\partial_s)\partial_s=-(f_i''/f_i)X_i$. The slices are products
+of round spheres of radii $f_i$, and their shape operators with normal
+$\partial_s$ act on the factors by $-f_i'/f_i$. The Gauss equation thus gives
+curvatures $(1-(f_i')^2)/f_i^2$ on the factors and $-f_1'f_2'/(f_1f_2)$
+on mixed planes spanned by a vector in each factor. All other tangential
+entries vanish in an adapted orthonormal frame, up to the curvature
+symmetries. The shape operator is parallel on each slice by the product
+splitting, so the components with exactly one radial slot vanish by
+Codazzi.
+
+It follows that the sectional numerator on $(a,X,U_g),(b,Y,V_g)$ is
+\begin{align*}
+ &-\frac{F''}F|aY-bX|^2-\frac{r''}r|aV_g-bU_g|^2+
+   \frac{1-(F')^2}{F^2}|X\wedge Y|^2\\
+ &\quad+\frac{1-(r')^2}{r^2}|U_g\wedge V_g|^2-
+   \frac{F'r'}{Fr}|X\otimes V_g-Y\otimes U_g|^2 .
+\end{align*}
+For a pair perpendicular to the orbit we have $U_g=TX,V_g=TY$. Hence
+\begin{align*}
+ |aV_g-bU_g|^2&\le 4F^2r^{-2}|aY-bX|^2,\\
+ |X\otimes V_g-Y\otimes U_g|^2&\le 8F^2r^{-2}|X\wedge Y|^2 .
+\end{align*}
+For the latter inequality apply $I\otimes T$ to $X\otimes Y-Y\otimes X$,
+whose squared Hilbert tensor norm is $2|X\wedge Y|^2$. Since $|r'|<1$,
+we can discard the nonnegative group term. The sectional numerator
+of the lifted pair is therefore bounded below by
+\[
+ \left(-\frac{F''}{F}-\frac{4F^2(r'')_+}{r^3}\right)|aY-bX|^2
+ +\left(\frac{1-(F')^2}{F^2}-\frac{8F(F'r')_+}{r^3}\right)|X\wedge Y|^2 .
+\]
+Both coefficients are strictly positive by \eqref{loss}. Projection
+from the graph to the radial and angular factors is injective, so
+an independent pair projects to a pair whose squared area is
+positive and equals the sum of the two squared norms in this display. Thus the lift has positive
+curvature, and \eqref{oneill} gives the assertion.
+\end{proof}
+
+For $u=0$ the connection hypothesis of Lemma~\ref{lem:product-region}
+holds throughout $0<s<L$. Lemma~\ref{lem:closing} below supplies the
+remaining inequalities.
+
+\section{The deformation on the six-sphere}\label{sec:profiles}
+
+We have considerable freedom in the distance between the poles of the
+six-sphere.  We use this freedom to make the angular radius increase very
+slowly once we leave a small neighborhood of the north pole.  There are
+two reasons for doing so.  Where $F'$ and $r'$ are both positive we have
+to control the mixed curvature of the two sphere factors.  Moreover, to
+make $r$ constant near the north pole we must allow $r''$ to be positive
+somewhere.  We arrange that this happens only where the radial curvature
+of the base is large.
+
+As before, $s$ denotes distance from the north pole and $\rho=L-s$
+distance from the south pole.  Derivatives in this section are taken
+with respect to $s$ unless indicated otherwise.
+
+\begin{lemma}\label{lem:closing}
+For $A$ as in Section~\ref{sec:cap-positivity} there is an $L>\pi$
+such that, for all sufficiently small $\eps>0$, there are smooth
+functions $F,r$ on $[0,L]$ satisfying \eqref{loss} on $(0,L)$.
+Here $F>0$ on $(0,L)$ and $r>0$ on $[0,L]$.  On a neighborhood of
+the closed cap $\rho\le R/2$ we have
+\[
+ F=\sin\rho,\qquad r=\sqrt\eps\,e^{\eps A\cos\rho/2}.
+\]
+At the north pole $F$ extends as an odd analytic function with
+$F'(0)=1$ and $F'''(0)<0$, and $r$ is constant near that pole.
+\end{lemma}
+
+\begin{proof}
+We use the following choice of the cutoffs in
+Section~\ref{sec:marking}.  Let $e_+(x)=e^{-1/x}$ for $x>0$ and
+$e_+(x)=0$ otherwise, and put
+\[
+ \zeta(x)=\frac{e_+(x)}{e_+(x)+e_+(1-x)},\qquad
+ \eta(x)=\zeta(4x-1),\qquad C_\eta=\sup|\eta'|.
+\]
+The denominator is positive and all derivatives of $e_+$ vanish at
+zero by exponential decay.  Thus $\zeta$ is smooth and nondecreasing,
+with $\zeta(1-x)=1-\zeta(x)$.  In particular, $\eta$ is zero up to
+$1/4$ and one from $1/2$ on.
+
+\smallskip
+\noindent\emph{The base.}
+Set $m=\sin R$ and choose $\delta$ so that
+\begin{equation}\label{delta}
+ 0<\delta<m/2,\qquad \delta^2\le\frac{m^3}{16\pi},\qquad
+ \delta^3\le\big[128Am(1+C_\eta)\big]^{-1}.
+\end{equation}
+Starting at the north pole, we prescribe the meridian distance as
+a function of the angular radius, following~\cite[\S5.2,
+(5.9)--(5.10)]{HLY}. More precisely, let
+\[
+ I(x)=\int_0^x e^{v^2/(2\delta^2)}\dd v,\qquad
+ U=I^{-1},\qquad \ell=I(m),\qquad L=\ell+R.
+\]
+Since $I$ is odd, real analytic and $I'\ge1$, it maps $\R$ onto
+$\R$ and has an odd real analytic inverse.  We have $U(\ell)=m$,
+$U'(0)=1$ and
+\begin{equation}\label{ode}
+ U'=P_\delta(U),\qquad P_\delta(x)=e^{-x^2/(2\delta^2)},\qquad
+ U''=-\delta^{-2}U e^{-U^2/\delta^2}.
+\end{equation}
+In particular $0<U(s)\le s$ for $s>0$ and $U'''(0)=-\delta^{-2}$.
+Integrating over $[m/2,m]$ alone gives
+\[
+ \ell\ge \frac m2 e^{m^2/(8\delta^2)}
+       \ge \frac{m^3}{16\delta^2}\ge\pi.
+\]
+Thus $L>\pi$.  At this stage the marking of the base is fixed.
+The bounds $B_0,B_1$ were obtained on the fixed round cap and hence
+$C,A,D_0$ are independent of $L$.  We now choose $\eps>0$ to
+satisfy \eqref{small} and
+\begin{equation}\label{length}
+ \eps<\frac{1}{AmL}.
+\end{equation}
+For scale, $\eta'(3/8)=8$ gives $C_\eta\ge8$. Since $A\ge140$ and
+$m=\sqrt3/2$, the last bound in \eqref{delta} forces $\delta<1/50$.
+Consequently
+\[
+ L>\ell\ge\frac m2 e^{m^2/(8\delta^2)}
+ >\frac{\sqrt3}4 e^{1875/8}>10^{101},
+ \qquad \eps<10^{-103}.
+\]
+These estimates concern the particular profiles chosen here.
+
+The northern and southern profiles $U(s)$ and $V(s)=\sin(L-s)$
+meet at $s=\ell$.  We smooth their minimum near this point, keeping
+the upper bound on the slope in \eqref{ode}.  Set
+\[
+ w_0=\min(m/4,\pi/24),\qquad s_-=\ell-w_0,\qquad s_+=\ell+w_0.
+\]
+Since $\ell\ge\pi$, we have $s_-\ge\pi-\pi/24>\delta/2$.
+On $[s_-,L]$ we have $0\le L-s\le R+w_0<\pi/2$, so $V$ is
+strictly decreasing there. As $U$ increases and $U(\ell)=V(\ell)=m$,
+\[
+ V(s_-)>m>U(s_-)>0,\qquad U(s_+)>m>V(s_+)>0.
+\]
+We can therefore choose
+\[
+ 0<\tau<\min\{w_0,\ V(s_-)-U(s_-),\ U(s_+)-V(s_+),\ U(s_-),\ V(s_+)\}.
+\]
+To smooth the positive part, put
+\[
+ H(x)=\int_{-\tau}^x \zeta\big((v/\tau+1)/2\big)\dd v.
+\]
+Clearly $0\le H'\le1$, $H''\ge0$ and $H=0$ on $(-\infty,-\tau]$.
+By the symmetry of $\zeta$, the difference $H(x)-H(-x)$ has
+derivative one and vanishes at zero.  It follows that $H(x)=x$
+for $x\ge\tau$, and that $x_+\le H(x)\le x_++\tau$ since
+$H(0)\le\tau$.  We now take
+\begin{equation}\label{smoothmin}
+ F(s)=\begin{cases}
+ U(s),&s\le s_-,\\
+ U(s)-H(U(s)-V(s)),&s>s_-.
+ \end{cases}
+\end{equation}
+The strict inequality $U(s_-)-V(s_-)<-\tau$ makes the two expressions
+agree near $s_-$.  Since $U-V$ increases on $[s_-,L]$ and exceeds
+$\tau$ at $s_+$, we have $F=V$ on a neighborhood of $[s_+,L]$.  On
+$[s_-,s_+]$ we have
+\[
+ F\ge\min(U,V)-\tau\ge\min(U(s_-),V(s_+))-\tau>0.
+\]
+Consequently $0<F\le U$ on $(0,L)$.  Evaluating $H'$ and $H''$ at
+$U-V$, we obtain on $s_-<s<L$
+\begin{align*}
+ F'&=(1-H')U'+H'V',\\
+ F''&=(1-H')U''+H'V''-H''(U'-V')^2.
+\end{align*}
+Here $-1<V'<0$, $V''=-V<0$, and $U'=P_\delta(U)\le P_\delta(F)$
+since $P_\delta$ decreases on the positive half-line.  Together with
+\eqref{ode} on $(0,s_-]$ this proves
+\begin{equation}\label{angprofile}
+ F''<0,\qquad -1<F'\le P_\delta(F)<1\qquad(0<s<L).
+\end{equation}
+
+\smallskip
+\noindent\emph{The fibers.}
+For the second warping function it is convenient to prescribe its
+derivative and integrate from the south pole.  Extend the cap formula
+analytically and write
+\begin{align*}
+ r_S(s)&=\sqrt\eps\, e^{\eps A\cos(L-s)/2},\\
+ r_*&=r_S(\ell)=\sqrt\eps\,e^{\eps A/4},\qquad
+ d=r_S'(\ell)=r_*\eps Am/2.
+\end{align*}
+On $[\ell,L]$ we have
+\[
+ \frac{r_S'}{r_S}=\frac{\eps A}2\sin\rho,\qquad
+ \frac{r_S''}{r_S}=-\frac{\eps A}2\cos\rho+
+                  \frac{(\eps A)^2}4\sin^2\rho<0,
+\]
+since $\cos\rho\ge1/2$ and $0<\eps A<1/4$.  In particular
+$0\le r_S'\le d$.  Using the same $H$ as in \eqref{smoothmin}, set
+\begin{align}
+ Q_0(s)&=\ell+H(s-\ell),\qquad q(s)=\eta(s/\delta)r_S'(Q_0(s)),\nonumber\\
+ r(s)&=r_S(L)-\int_s^L q(v)\dd v.\label{radius}
+\end{align}
+The function $Q_0$ increases weakly from $\ell$ to $L$, is equal to
+$\ell$ for $s\le\ell-\tau$ and agrees with $s$ for $s\ge\ell+\tau$.
+Hence $r$ is smooth, is constant near zero and satisfies $0\le r'=q\le d$.
+On $[s_+,L]$ its derivative agrees with $r_S'$ and the values agree at
+$L$.  Thus $r=r_S$ there.
+
+Since $\eps,\eps A<1/4$, we have $r_*<1$ and $0<d<1$.
+Moreover \eqref{length} gives $dL<r_*/2$.  Using $r_S(L)\ge r_*$
+we conclude that on the whole interval
+\begin{equation}\label{speed}
+ r(s)\ge r_S(L)-dL>r_*/2,\qquad
+ \frac d{r(s)^3}\le\frac{4\eps Am}{r_*^2}\le4Am.
+\end{equation}
+As $\delta/2<s_-<\ell-\tau$, differentiation in \eqref{radius} gives
+\[
+ r''(s)=
+ \begin{cases}
+ (d/\delta)\eta'(s/\delta),&0\le s\le\delta/2,\\
+ r_S''(Q_0(s))Q_0'(s)\le0,&\delta/2<s\le L.
+ \end{cases}
+\]
+In particular $r''$ can be positive only where $F=U$.
+
+\smallskip
+\noindent\emph{The curvature inequalities.}
+For $0<s\le\delta/2$ we have $F=U\le\delta/2$.  By
+\eqref{ode}, \eqref{speed} and \eqref{delta},
+\[
+ \frac{4F^2(r'')_+}{r^3}\le4Am\delta C_\eta
+ <\frac{e^{-1/4}}{\delta^2}\le -\frac{F''}{F},
+\]
+where we used $4Am\delta^3 C_\eta\le1/32<e^{-1/4}$.
+For $s>\delta/2$ the left hand side vanishes and the right hand side
+is positive by \eqref{angprofile}.
+
+For the angular inequality, the advantage of prescribing $I$ is that
+we can estimate the relevant expression in terms of the radius alone.
+Indeed, for $x>0$ and $z=x/\delta$,
+\begin{equation}\label{uniform}
+ \frac{1-P_\delta(x)^2}{x^3P_\delta(x)}
+ =\frac{2\sinh(z^2/2)}{\delta^3z^3}\ge\frac1{2\delta^3}.
+\end{equation}
+For $z\le2$ the numerator $2\sinh(z^2/2)$ is at least $z^2$.
+For $z\ge2$, the estimate $\sinh t\ge t+t^3/6$ for $t\ge0$ gives
+$2\sinh(z^2/2)/z^3\ge1/z+z^3/24$.  The latter expression increases
+from $5/6$ on $[2,\infty)$ since $z^4>8$.
+Taking $x=F(s)$ in \eqref{uniform}, we get from \eqref{delta}
+and \eqref{speed}
+\[
+ \frac{1-P_\delta(F)^2}{F^3 P_\delta(F)}
+ \ge\frac{1}{2\delta^3}>32Am\ge\frac{8r'}{r^3}.
+\]
+This is the strict angular inequality of \eqref{loss} with
+$P_\delta(F)$ in place of $F'$.  Decreasing the slope to any
+$F'\in[0,P_\delta(F)]$ increases the left hand side of that inequality
+and decreases its right hand side.  For $-1<F'<0$ the right hand
+side is zero.  In view of \eqref{angprofile} these cases exhaust the
+interval, including the smoothed part of the profile.  Finally
+$|r'|\le d<1$ and $R-w_0>R/2$, as required.
+\end{proof}
+
+\subsection{Closing up the two ends}\label{sec:round-return}
+
+We first apply the construction to the entire path of connections.
+Since $R-w_0>R/2$, the identities $F=\sin\rho$ and $r=r_S$ hold on
+an open neighborhood of the closed cap $\rho\le R/2$. There the
+metric agrees with the round cap model of Lemma~\ref{lem:southern-cap}.
+Thus all planes of the total space over that neighborhood have
+positive curvature.  On the open set $\rho>R/2$ the
+connection is the product connection for every $u$.  Thus
+Section~\ref{sec:product}, Lemma~\ref{lem:closing} and \eqref{oneill}
+give positive quotient curvature there at all regular radii.  It is
+important here that the connection be the product connection on an open
+set.  The vanishing of $A_u$ at a point alone would not suffice.
+For $u=0$ we have the product connection everywhere.
+
+\smallskip
+\noindent\emph{The poles.}
+Let $t$ denote distance from either pole and $f(t)$ the corresponding
+angular radius.  At the north pole $f=U$ and $r$ is constant nearby.
+At the south pole $f(t)=\sin t$ and $r=\sqrt\eps\,e^{\eps A\cos t/2}$.
+Thus $f$ is odd analytic with $f'(0)=1$ and $r$ is positive and even
+analytic near zero.  In the coordinates $x=ty\in\R^6$ the base metric
+has matrix
+\[
+ a(|x|)^2 I+\frac{1-a(|x|)^2}{|x|^2}xx^{\mathsf T},
+ \qquad a(t)=f(t)/t,\quad a(0)=1.
+\]
+Both coefficients have convergent power series in $|x|^2$.  This gives
+a smooth extension with value $I$ at zero.  The same argument applies
+to $r^2$.  By Section~\ref{sec:marking}, $x$ differs from a round
+exponential coordinate by a constant dilation, so the gauge form is
+smooth in these coordinates.  The splitting in
+Section~\ref{sec:submersions} now gives smooth positive definite
+metrics $G_u$, jointly smooth in $u$ and $x$.  The formula for the
+quotient cometric gives the same conclusion for $k_u$.
+
+At a base pole all planes have the same curvature by rotational
+invariance.  Both $-f''/f$ and $(1-(f')^2)/f^2$ tend to $-f'''(0)$,
+which is $\delta^{-2}$ at the north pole by \eqref{ode} and $1$ at
+the south pole.  Together with \eqref{angprofile} this gives
+$\Sec_{g_B}>0$ everywhere.  At a pole where the connection is locally
+the product connection the $\star$-orbit is the group factor and
+its normal space is tangent to the base slice.  These slices are
+totally geodesic in $g_B+r^2Q$ by the Koszul formula, even when $r$
+varies.  Thus \eqref{oneill} gives positive quotient curvature at the
+pole.  At the south pole with varying connection the estimates of
+Lemma~\ref{lem:southern-cap} apply
+directly in smooth frames.  This proves $\Sec_{k_u}>0$ on the whole
+sphere for each $u$.
+
+\subsection{The return to the round metric}
+\begin{lemma}\label{lem:round-return}
+There is a smooth path $\gamma$ of positively curved metrics from $k_0$
+to $\rd$ on the marked six-sphere.
+\end{lemma}
+
+\begin{proof}
+We first deform $k_0$ to $g_B$ by increasing the radii of the group
+factors.  It is here that we use the product connection.  Increasing
+these radii for a general connection would increase the negative
+contribution to the horizontal curvature in
+Section~\ref{sec:cap-curvature}.
+
+For $0\le v<1$ consider the same $\star$-quotient of $g_B+R_v^2 Q$,
+where
+\[
+ R_v(s)=r(s)+\frac{v}{1-v}.
+\]
+Since $R_v'=r'$ and $R_v''=r''$, both right hand sides in
+\eqref{loss} are nonincreasing in $v$, and $|R_v'|<1$.  The argument
+at the poles applies unchanged.  Thus the quotient has positive
+curvature for $v<1$.  To see what happens at $v=1$, let $Z_j$ be
+the action fields on $S^6$ of a $Q$-orthonormal basis of $\imH$.
+By Section~\ref{sec:submersions} the quotient cometric is
+\begin{equation}\label{erase}
+ g_B^{-1}+\frac{(1-v)^2}{((1-v)r+v)^2}
+          \sum_{j=1}^3 Z_j\otimes Z_j.
+\end{equation}
+The denominator stays positive on $[0,1]$.  Hence \eqref{erase} is
+smooth and positive definite through $v=1$, even where the dimension
+of the orbit changes.  Its inverse joins $k_0$ to $g_B$, whose strict
+positivity was established above.
+
+It remains to deform the base to the round metric in the original
+marking.  To this end we interpolate the meridian and angular lengths
+simultaneously.  For $0\le u\le1$ put
+\begin{align*}
+ a_u(\rho)&=1-u+u\phi'(\rho),\\
+ j_u(\rho)&=(1-u)F(L-\rho)+u\sin\phi(\rho),\\
+ q_u&=a_u^2\dd\rho^2+j_u^2g_{S^5}.
+\end{align*}
+Since $\phi(\rho)$ is the original polar angle, $q_0=g_B$ and
+$q_1=\rd$ as tensors on the fixed sphere.  On the regular part both
+$a=a_u$ and $j=j_u$ are positive.  With primes on $a,j,\phi$
+denoting differentiation in $\rho$ and primes on $F$ denoting
+differentiation in its own argument $L-\rho$, we have
+\[
+ |j'|\le (1-u)|F'|+u\phi'|\cos\phi|<a.
+\]
+Indeed, $|F'|<1$ by \eqref{angprofile}, while $\phi'>0$ and
+$0<\phi<\pi$ give $\phi'|\cos\phi|<\phi'$. Thus the inequality
+is strict even at $u=0,1$. The tangential curvature
+$(1-(j'/a)^2)/j^2$ is positive.
+The radial curvature is $-(j''a-j'a')/(a^3j)$, where
+\begin{align*}
+ j''a-j'a'={}&a\big((1-u)F''-u(\phi')^2\sin\phi\big)\\
+ &+u(1-u)\phi''(\cos\phi+F').
+\end{align*}
+The first term is strictly negative.  The choice of marking in
+Section~\ref{sec:marking} was made with the second term in mind.
+Indeed $L\ge\pi$ implies $0<b_0\le1$, $\phi\le\rho$ and
+$\phi''=(1-b_0)\psi'\le0$.  On the support of $\phi''$ we have
+$5\pi/12\le\rho\le\pi/2$.  Hence $\cos\phi\ge0$ and
+\[
+ L-\rho\le\ell-\pi/12<s_-.
+\]
+Here $F=U$ and $F'>0$, so the second term is nonpositive.  This
+gives positive curvature on every plane by the warped product formula.
+
+Near either pole write $t$ for inward $g_B$-distance and $b>0$ for
+the constant value of $\phi'$ there.  The $q_u$-distance from that
+pole is $\tau=(1-u+ub)t$.  As a function of $\tau$ the angular radius
+$(1-u)f(t)+u\sin(bt)$ is odd analytic with initial slope one.
+The preceding Cartesian expression extends smoothly in the spatial
+variables and in $u$, and the curvature at the center is
+\[
+ \frac{(1-u)(-f'''(0))+ub^3}{(1-u+ub)^3}>0.
+\]
+Finally we reparametrize each of the two paths by
+$u\mapsto\zeta(2u-1/2)$, concatenate them and rescale the interval
+affinely to $[0,1]$.  As the parameter is zero for $u\le1/4$ and
+one for $u\ge3/4$, the two families agree on a neighborhood of the
+join, with all space and time derivatives.  This gives $\gamma$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{path}]
+The endpoint identity of Section~\ref{sec:submersions} allows us
+to concatenate the three paths
+\[
+ \rd\ \xrightarrow{\ \gamma^{-1}\ }\ k_0
+ \xrightarrow{\ k_u\ }\ k_1=\sigma^*k_0
+ \xrightarrow{\ \sigma^*\gamma\ }\ \sigma^*\rd ,
+\]
+where $\gamma^{-1}$ denotes $\gamma$ traversed in reverse order.  Pullback by
+the fixed diffeomorphism $\sigma$ preserves smoothness and sectional
+curvature at corresponding planes.  Reparametrizing as above at each
+join and then once more on the full interval gives a smooth path with
+the required constant end intervals.
+
+To finish, we pass to Dur\'an's original attaching map
+$\sigma_0$~\cite{Du}, in the convention of~\cite{DPR}.  For the isotopy $\sigma_z(x)=\beta_z(x)^{-1}\cdot x$
+of Section~\ref{sec:marking} we have $\sigma_1=\sigma$.  It suffices
+to append the path $t\mapsto\sigma_{1-t}^*\rd$ with the same
+reparametrization.  The same argument applies to any other smoothly
+isotopic representative.  Only the isotopy between representatives of
+the given class enters here.
+\end{proof}
+
+For later use, observe that the resulting path has a positive lower
+curvature bound.  Indeed the bundle of unoriented tangent two-planes
+of the fixed sphere is compact, and sectional curvature is continuous
+on its product with $[0,1]$ by the coordinate curvature formula and
+positivity of the Gram determinant.  This compactness argument applies
+after the construction, with $\delta,\eps$ fixed.
+
+\section{A metric on the twisted sphere}\label{sec:double}
+
+We turn to Proposition~\ref{diameter}. From now on $m$ denotes the
+dimension of the angular sphere. We use fresh warping functions.
+For each $k>1$ we seek a metric of diameter $D=\pi/k$. We first
+describe its underlying smooth manifold.
+
+It is useful to think of $\Sigma_\sigma$ as a family of meridians of
+length $D$ joining two points $P$ and $Q$. The initial and terminal
+directions of the meridian labelled $x$ are parametrized by $x$ and
+$\sigma(x)$, respectively, with directions at both ends taken inward.
+We shall carry out the change of angular metric entirely on the first
+half of each meridian.
+
+More precisely, collapse the two end spheres of $[0,D]\times S^m$
+to $P$ and $Q$, respectively. The map $(s,x)\mapsto(s,s(D-s)x)$
+identifies this quotient with the compact subset
+$\{(s,Z):0\le s\le D,\ |Z|=s(D-s)\}$ of $\R\times\R^{m+1}$.
+Use the two charts into the open ball of radius $D$ given by
+\[
+          z=sx\quad(s<D),\qquad \widetilde z=(D-s)\sigma(x)\quad(s>0).
+\]
+The inverse maps are continuous at the origins since the entire end
+spheres are collapsed. On the punctured ball the transition is
+\[
+                 z\longmapsto(D-|z|)\sigma(z/|z|).
+\]
+The inverse has the same form with $\sigma^{-1}$ in place of $\sigma$.
+On the two closed disks of radius $D/2$ this gives the prescribed
+identification, since $x$ goes to $\sigma(x)$ and the two collar
+coordinates $s-D/2$ and $(D-s)-D/2$ are opposite. Rescaling the radii
+to one gives the usual smooth double.
+
+\subsection{The angular deformation}\label{sec:constants}
+The path in Proposition~\ref{path} has constant ends for ease of
+concatenation. Proposition~\ref{diameter} needs no such assumption.
+Reparametrize the given path by the integral from $0$ to $u$ of a
+nonnegative smooth function supported in $(1/4,3/4)$ and of integral
+one. Extending the resulting path constantly at both ends, we have
+a smooth family $h_u$ for all real $u$. A dot will denote
+differentiation in this parameter. Put
+\[
+     B=\tfrac12 h_u^{-1}\dot h_u,\qquad
+     (\nabla B)(X,Y)=(\nabla^{h_u}_X B)Y.
+\]
+Since $h_u(BX,Y)=\dot h_u(X,Y)/2$, the operator $B$ is self-adjoint.
+Differentiating in fixed angular coordinates gives
+\[
+             \dot B=\tfrac12 h_u^{-1}\ddot h_u-2B^2,
+\]
+so $\dot B$ is self-adjoint as well.
+
+By compactness we have constants $\kappa>0$ and $K\ge0$ such that
+\[
+             \Sec_{h_u}\ge\kappa,\qquad
+             \|B\|,\ \|\dot B\|,\ \|\nabla B\|\le K .
+\]
+Here the norms are taken with respect to $h_u$, and in the norm of
+$\nabla B$ we use arbitrary pairs of unit vectors. Indeed $h_u$ is uniformly
+equivalent to $\rd$ on $[0,1]\times S^m$, and the sets of unit vectors
+and orthonormal pairs for $h_u$ over this compact set are compact.
+The assertion follows by continuity and the constant extensions.
+For a finite collection of paths we choose $\kappa,K$ once and for all.
+For the paths used in Theorem~\ref{thm:diameter}, the path for the
+generator passes through $g_B$. Its poles are distance $L$ apart,
+since a meridian realizes the full change of the distance coordinate
+$s$ in Section~\ref{sec:profiles}. Bonnet--Myers therefore gives
+$\kappa\le\pi^2/L^2$.
+
+The angular deformation is to be slow on a logarithmic scale. For this
+purpose take $t_0\ge\max\{1,64/\kappa\}$ and choose $\alpha>0$ with
+\begin{equation}\label{slow}
+ \alpha K+\alpha^2(K+K^2)\le 1/16,\qquad (2K\alpha)^2<\kappa/64 .
+\end{equation}
+For example, $\alpha=\min\{1/64,\sqrt\kappa/32\}/(1+K)$ gives the
+bounds $1/64+1/4096$ and $\kappa/256$, respectively. Set
+\[
+       T=t_0e^{1/\alpha},\qquad f(t)=t(1+t^2)^{-1/4}.
+\]
+Fix any link radius $c$ satisfying
+\begin{equation}\label{eq:link-threshold}
+ 0<c\le c_*:=\frac{f(t_0)}{4T}
+            =\frac{e^{-1/\alpha}}{4(1+t_0^2)^{1/4}}<\frac14 .
+\end{equation}
+The profile is
+\[
+                        F(t)=ct+(1-c)f(t).
+\]
+On $[t_0,T]$ the linear term is at most $f(t_0)/4$, so the second
+term provides the concavity needed for the deformation. As $t\to\infty$
+we have $F(t)/t\to c$, which determines the link at both poles of the
+limit. The threshold in~\eqref{eq:link-threshold} is sufficient for
+this construction. For the particular paths of Theorem~\ref{thm:stability}
+the estimates above and the bound for $L$ in Section~\ref{sec:profiles}
+give
+\[
+ c_*<\frac{1}{4\sqrt{t_0}}\le\frac{\sqrt{\kappa}}{32}
+      \le\frac{\pi}{32L}<10^{-102}.
+\]
+These inequalities describe the size of our sufficient threshold.
+How large can the common round link in Theorem~\ref{thm:stability} be?
+
+Only now do we choose scales depending on $k$. For $t>0$ write
+$p(t)=tF'(t)/F(t)$. For each $k>1$ put
+\[
+ M=M(c,k)=2+\left(\frac{1-c}{2c(1-k^{-2})}\right)^2 .
+\]
+We will see in Section~\ref{sec:estimates} that $k^2p(t)>1$ whenever
+$t\ge M$. Take
+\begin{equation}\label{scale}
+  \lambda=\lambda(c,k)=\frac{1}{16k\max\{M,T\}} .
+\end{equation}
+In particular $k\lambda\max\{M,T\}<1/8$. Any smaller positive scale
+also works. For fixed $c$, $M(c,k)\to\infty$ as $k\downarrow1$, so
+$\lambda(c,k)\to0$ automatically.
+
+\subsection{The meridian parameter}\label{sec:metric}
+On $0<s<D$ put
+\[
+ t(s)=\frac{\sin(ks)}{k\lambda},\qquad w(s)=\lambda F(t(s)),
+ \qquad
+ u(s)=
+ \begin{cases}
+   \alpha\log(t(s)/t_0),&s\le D/2,\\
+   1,&s>D/2 .
+ \end{cases}
+\]
+In the first angular coordinate $x$ we take
+\begin{equation}\label{metric}
+                       g=ds^2+w(s)^2h_{u(s)} .
+\end{equation}
+Since $t(D/2)=1/(k\lambda)>T$, the angular metric is already equal
+to $h_1$ throughout a neighborhood of the equator. Thus the jump in
+$u$ has no effect on the smoothness of $g$. Positivity of $F$ on
+$(0,\infty)$ gives positive definiteness on the open cylinder.
+
+On the first half of a meridian $t$ increases from zero to
+$1/(k\lambda)$. All the change in $h$ therefore occurs in the annulus
+$s_0\le s\le s_1$, where
+\[
+ s_0=\frac{\arcsin(k\lambda t_0)}k,\qquad
+ s_1=\frac{\arcsin(k\lambda T)}k,\qquad 0<s_0<s_1<D/2 .
+\]
+The end conditions in~\eqref{marked} now enter in a particularly
+simple way. For $s\le s_0$ the angular metric is round in the
+$x$-coordinate. For $s\ge s_1$ it is round in the coordinate
+$y=\sigma(x)$, even after $t$ has decreased again below $t_0$.
+Putting $r=D-s$ and using $w(D-r)=w(r)$ we obtain on the latter region
+\[
+                         g=dr^2+w(r)^2\rd(y).
+\]
+The expressions near the two centers thus agree. We verify smoothness
+there in Section~\ref{sec:round-regions}.
+
+\section{The curvature of the twisted sphere}\label{sec:estimates}
+
+There are two quite different requirements on $F$. Near the equator we
+want its logarithmic derivative $p=tF'/F$ close to one. On the annulus
+where we deform the angular metric we need definite concavity, measured by
+\[
+  \mathcal H=-\frac{t^2F''}{F}.
+\]
+It is for this reason that we have added a small linear term to a
+function which grows like $\sqrt t$.
+
+Primes on $f,F,p$ will denote differentiation with respect to $t$.
+For $t>0$ we have
+\[
+ f'=\frac{1+t^2/2}{(1+t^2)^{5/4}},\qquad
+ -\frac{f''}{f}=\frac{6+t^2}{4(1+t^2)^2},\qquad
+ \frac{tf'}f=\frac{1+t^2/2}{1+t^2}.
+\]
+Thus $f''<0$ on $(0,\infty)$ and $f'(0)=1$, so $0<f'<1$ there.
+Consequently $0<F'<1$, $F''<0$ and $0<F\le t$.
+Moreover, $p$ is the average of $1$ and $tf'/f$ with weights $ct$ and
+$(1-c)f$, respectively. In particular $1/2\le p\le1$ and
+\[
+ 0<1-p=\frac{(1-c)f}{F}\frac{t^2}{2(1+t^2)}
+       \le\frac{1-c}{2c\sqrt t}.
+\]
+Thus $p\to1$. For $t\ge M(c,k)$ the last upper bound is strictly
+less than $1-k^{-2}$, proving $k^2p(t)>1$.
+We shall also use the estimate
+\begin{equation}\label{defect}
+ 0\le F-tF'\le -2t^2F''.
+\end{equation}
+Indeed, the linear summand drops out on both sides. Dividing by $(1-c)f$
+reduces the upper bound to
+\[
+ \frac{t^2}{2(1+t^2)}\le\frac{t^2(6+t^2)}{2(1+t^2)^2}.
+\]
+
+\begin{lemma}\label{lem:annular-profile}
+On $s_0\le s\le s_1$ we have $\mathcal H\ge1/8$. Furthermore, if
+$v=t'(s)/t(s)$, then
+\begin{align}
+ \frac{v^2}{k^2}&=\frac1{(k\lambda t)^2}-1>63\ge32,\label{fast}\\
+ v^2 w^2&=\cos^2(ks)\frac{F^2}{t^2}
+ \le\frac4{\sqrt{1+t^2}}\le\frac4t\le\frac{\kappa}{16}.
+ \label{thin}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+On this annulus $t_0\le t\le T$, so that
+\[
+ ct\le cT\le f(t_0)/4\le(1-c)f(t),\qquad F\le 2(1-c)f\le2f.
+\]
+Consequently $\mathcal H\ge -t^2f''/(2f)\ge1/8$, since
+$t^2(6+t^2)\ge(1+t^2)^2$ for $t\ge1$. Now $v=k\cot(ks)$ and
+$\sin(ks)=k\lambda t<1/8$ by \eqref{scale}. This proves \eqref{fast}.
+Multiplying by $w$ gives $vw=\cos(ks)F/t$, and \eqref{thin} follows
+from $F\le2f$ and $t_0\ge64/\kappa$.
+\end{proof}
+
+Thus we can make $|v|$ large compared with $k$ and $|v|w$ small
+compared with $\sqrt\kappa$ on the same annulus, however slowly we
+traverse the path and hence however large $T$ may be.
+
+\subsection{The curvature of a two-plane}\label{sec:planes}
+
+Every two-plane contains a line tangent to a level sphere. Fixing this
+line, we rotate the other direction from the normal to a tangent vector.
+The mixed term in the resulting quadratic form will determine how slowly
+we have to traverse the path.
+
+Write $n=\partial_s$, $h=h_{u(s)}$ and $G=w^2 h$. The connections of
+$G$ and $h$ on a level sphere agree, since $w$ is constant there.
+With the convention
+\[
+ R(X,Y)Z=\nabla_X\nabla_Y Z-\nabla_Y\nabla_X Z-\nabla_{[X,Y]}Z
+\]
+we have $\Sec(X,Y)=\langle R(X,Y)Y,X\rangle$ for orthonormal $X,Y$.
+In this section we use the convention $SX=\nabla_X n$, the negative
+of the Weingarten operator used in Section~\ref{sec:product}. Thus
+\[
+ S=\tfrac12G^{-1}\partial_s G=(w'/w)I+u'B.
+\]
+Here and below we use the constant parameter $1$ on the equatorial
+collar. This is legitimate since the angular metric is $h_1$ throughout
+the collar.
+
+We extend angular fields $X,Y,Z$ independently of $s$. By the Koszul formula,
+\begin{equation}\label{conn}
+ \nabla_n n=0,\qquad \nabla_X n=\nabla_n X=SX,\qquad
+ \nabla_XY=\nabla_X^G Y-G(SX,Y)n.
+\end{equation}
+Indeed, $2G(\nabla_X n,Y)=\partial_sG(X,Y)$. Metric compatibility then
+gives the normal component of $\nabla_XY$, while the tangential
+component is the connection of the slice. For a field $X$ depending
+on $s$ we have $\nabla_nX=\partial_sX+SX$. In particular
+$\nabla_nS=S'+[S,S]=S'$.
+
+\begin{lemma}\label{lem:meridian-plane}
+Every two-plane on the open cylinder has a $g$-orthonormal basis of the
+form
+\[
+       X/w,\qquad a n+bY/w,\qquad a^2+b^2=1,
+\]
+where $X,Y$ are $h$-orthonormal. Its sectional curvature is
+\begin{equation}\label{tilted}
+     a^2 q_{11} + 2ab q_{12} + b^2 q_{22},
+\end{equation}
+where
+\begin{align*}
+ q_{11}&=\langle(-S'-S^2)X,X\rangle_h,\\
+ q_{12}&=\frac{u'}{w}\langle(\nabla_X^{h} B)Y-(\nabla_Y^{h} B)X,X\rangle_h,\\
+ q_{22}&=\frac{\Sec_h(X,Y)}{w^2}
+    -\langle SX,X\rangle_h\langle SY,Y\rangle_h
+    +\langle SX,Y\rangle_h^2 .
+\end{align*}
+The prime on $S$ denotes differentiation in $s$ in fixed angular
+coordinates.
+\end{lemma}
+
+\begin{proof}
+Choose the first unit vector tangent to the level sphere and decompose
+the second unit vector into its normal and tangential parts. If the
+second is normal we may take any $h$-unit vector $Y$ perpendicular to
+$X$, since $m\ge2$. A plane tangent to the sphere corresponds to $a=0$.
+
+Inserting \eqref{conn} in the curvature formula gives
+\begin{align*}
+ R(X,n)n&=-(S'+S^2)X,\\
+ R(X,Y)n&=(\nabla^G_X S)Y-(\nabla^G_Y S)X,\\
+ (R(X,Y)Z)^\top&=R^G(X,Y)Z-G(SY,Z)SX+G(SX,Z)SY .
+\end{align*}
+For the first equality differentiate $SX$ along $n$ and use $[X,n]=0$.
+In the second, the normal terms cancel by symmetry of $G(SX,SY)$ and the
+bracket term cancels by torsion freeness on the slice. In the last
+equality the two shape terms arise from differentiating the normal
+components of $\nabla_Y Z$ and $\nabla_X Z$.
+
+The first and last identities give $q_{11}$ and $q_{22}$. In the Gauss equation
+the four arguments contribute $w^{-4}$, whereas the curvature numerator
+of the slice contributes $w^2$ and the product of the two second
+fundamental forms contributes $w^4$. For the remaining term, the curvature
+symmetries give
+\[
+ \langle R(X,n)Y,X\rangle_g=\langle R(X,Y)n,X\rangle_g .
+\]
+Thus the two cross terms agree. The three angular arguments contribute
+$w^{-3}$ and the inner product contributes $w^2$. Since $w'/w$ and
+$u'$ are constant on a slice, $\nabla^G S=u'\nabla B$. The second identity now
+gives the asserted expression for $q_{12}$.
+\end{proof}
+
+For a lower curvature bound we must therefore control the determinant
+of the shifted form in \eqref{tilted}. Reversing the direction $Y$
+changes the sign of $q_{12}$ and leaves this determinant unchanged.
+
+\subsection{The annulus of deformation}\label{sec:annulus}
+
+\begin{lemma}\label{lem:annular-curvature}
+Every two-plane over the closed annulus $s_0\le s\le s_1$ has sectional
+curvature greater than $k^2$.
+\end{lemma}
+
+\begin{proof}
+Only on this annulus need we take account of the variation of $h$.
+Since $t''(s)=-k^2t(s)$ and $u=\alpha\log(t/t_0)$ there, we have
+\[
+ v'=-k^2-v^2,\qquad u'=\alpha v,\qquad S=v(pI+\alpha B).
+\]
+Differentiating $p=tF'/F$ gives $t\,dp/dt=p-\mathcal H-p^2$.
+Thus, using $\partial_s B=u'\dot B$, we see that the terms in $v^2p^2 I$
+cancel in the radial curvature operator, leaving
+\begin{align}
+ -S'-S^2
+ &=v^2\big[\mathcal H I+\alpha(1-2p)B-\alpha^2(\dot B+B^2)\big]
+    \notag\\[-2pt]
+ &\quad+k^2(pI+\alpha B).\label{riccati}
+\end{align}
+By \eqref{slow}, the eigenvalues of $pI+\alpha B$ lie between
+$1/2-1/16$ and $1+1/16$. In particular $\|S\|\le2|v|$.
+Since $|1-2p|\le1$, Lemma~\ref{lem:annular-profile} bounds the
+bracket in \eqref{riccati} from below by
+\[
+ \big(1/8-\alpha K-\alpha^2(K+K^2)\big)I\ge I/16.
+\]
+
+We apply Lemma~\ref{lem:meridian-plane}. Dropping the positive
+$k^2$-term in \eqref{riccati} and the nonnegative square in $q_{22}$, we
+obtain from \eqref{fast} and \eqref{thin}
+\begin{align*}
+ q_{11}-k^2 &\ge v^2/16-k^2 \ge v^2/32,\\
+ q_{22}-k^2 &\ge\kappa/w^2-4v^2-k^2
+       \ge\kappa/w^2-8v^2\ge\kappa/(2w^2).
+\end{align*}
+On the other hand, $\|\nabla B\|\le K$ and \eqref{slow} give
+\[
+ q_{12}^2\le(2K\alpha)^2v^2/w^2
+ <\kappa v^2/(64w^2)\le(q_{11}-k^2)(q_{22}-k^2).
+\]
+Hence the determinant is strictly positive. Indeed, on subtracting
+$k^2(a^2+b^2)$ from \eqref{tilted} we are left with
+\[
+ (q_{11}-k^2)\left(a+\frac{q_{12}}{q_{11}-k^2}b\right)^2+
+ \frac{(q_{11}-k^2)(q_{22}-k^2)-q_{12}^2}{q_{11}-k^2}\,b^2>0 .
+\]
+At the boundary spheres $u=0,1$, respectively. The angular path is
+constant near these parameters, so $B$, $\dot B$ and $\nabla B$ all
+vanish there. The same estimates apply up to both boundaries.
+\end{proof}
+
+\subsection{The round slices and the poles}\label{sec:round-regions}
+
+The reason for requiring only a lower bound of one on the whole
+manifold is already apparent at the equator.
+
+\begin{lemma}\label{lem:round-slices}
+On the complement of the annulus in the open cylinder the sectional
+curvatures are greater than one. At the equator every radial plane has
+curvature strictly less than $k^2$.
+\end{lemma}
+
+\begin{proof}
+In the appropriate angular coordinates the slice metric is $w^2\rd$.
+Thus $S=(w'/w)I$ and $q_{12}=0$. By Lemma~\ref{lem:meridian-plane} it suffices
+to consider
+\[
+ q_{11}=-\frac{w''}w=-\frac{F''\cos^2(ks)}{\lambda^2F}+k^2p,\qquad
+ q_{22}=\frac{1-(w')^2}{w^2}.
+\]
+Here we used $t'=\cos(ks)/\lambda$ and $t''=-k^2t$, without dividing by
+$\cos(ks)$. At $s=D/2$ the first term of $q_{11}$ vanishes. By our choice of
+$M$ and $\lambda$, and since $F-tF'>0$ for $t>0$, we have
+\[
+ 1<k^2p(1/(k\lambda))<k^2 .
+\]
+In fact $q_{11}\ge k^2p>1$ wherever $t\ge M$. For $0<t\le M$ we use
+\eqref{defect} to obtain
+\begin{align*}
+ q_{11}-k^2
+ &=\frac{-F''}{\lambda^2F}\cos^2(ks)-k^2\,\frac{F-tF'}{F}\\
+ &\ge\frac{-F''}{\lambda^2F}\big(1-3\sin^2(ks)\big)\ge0,
+\end{align*}
+since $\sin(ks)=k\lambda t<1/8$ in this case. Finally, for all $0<s<D$,
+\[
+ (w')^2+k^2w^2=F'^2\cos^2(ks)+(F/t)^2\sin^2(ks)\le1,
+\]
+so on the round regions $q_{22}\ge k^2$.
+\end{proof}
+
+\begin{remark}
+Had we omitted the linear term by taking $c=0$, the radial curvature
+at the equator would tend to $k^2/2$ as $\lambda\downarrow0$. This
+explains the order of choices in Section~\ref{sec:constants}.
+\end{remark}
+
+\begin{lemma}\label{lem:pole-curvature}
+The metric \eqref{metric} extends smoothly across the two poles. At
+either pole every two-plane has curvature
+\begin{equation}\label{pole}
+ \Sec_g=k^2+\frac{3(1-c)}{2\lambda^2}>1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In either disk chart write $z=r e_1$ with $|e_1|=1$, where $r$ is the
+inward radial parameter from the corresponding pole. The two odd
+analytic functions $f(t)=t-t^3/4+O(t^5)$ and
+$\sin(kr)/k=r-k^2r^3/6+O(r^5)$ give
+\[
+ w(r)=r-\mu r^3+O(r^5),\qquad
+ \mu=\frac{k^2}6+\frac{1-c}{4\lambda^2}.
+\]
+Set $a=w(r)/r$. Splitting a vector into its radial and orthogonal
+components gives the Cartesian expression
+\[
+ a^2 I+\frac{1-a^2}{r^2}\,zz^{\mathsf T},
+\]
+where $I$ is the Euclidean form and
+$zz^{\mathsf T}(X,Y)=\langle z,X\rangle\langle z,Y\rangle$.
+As $a$ is analytic in $r^2$ with constant term one, both coefficients
+extend analytically in $r^2$. At the origin the metric is $I$.
+
+Given a plane at the origin, choose a Euclidean orthonormal basis
+$e_1,e_2$ for it. Along $r e_1$ the same coordinate vectors span a
+radial plane, whose curvature $-w''(r)/w(r)$ tends to $6\mu$ by the
+expansion above. Continuity gives \eqref{pole}.
+\end{proof}
+
+\begin{remark}
+Together Lemmas~\ref{lem:annular-curvature}--\ref{lem:pole-curvature}
+give $\Sec_g\ge k^2$ wherever $t(s)\le M$, including the poles by
+setting $t(0)=t(D)=0$. The estimate on the second half follows
+from the round slices there, even at radii reflected from the
+deformation annulus. At the equator $t>M$ and every radial plane
+has curvature strictly between $1$ and $k^2$.
+\end{remark}
+
+\begin{remark}
+We record also the coordinates used for the pole calculation in Lean.
+Put $q=(\sin(kr)/(kr))z$, with $q=0$ at the pole. The scalar factor
+is analytic in $r^2$ with constant term one, so the change of
+coordinates is analytic with derivative $I$ at the origin. Put
+\[
+ \chi=|q|^2,\qquad \upsilon=(1+\chi/\lambda^2)^{1/4},\qquad
+ \varphi=c+(1-c)/\upsilon .
+\]
+Factoring $\upsilon^4-1$ gives $1-\varphi^2=\chi j$, where
+\[
+ j=\frac{(1-c)(1+\varphi)}{\lambda^2\upsilon(\upsilon+1)(\upsilon^2+1)} .
+\]
+The angular radius is $|q|\varphi$, and $dr^2=(d|q|)^2/(1-k^2\chi)$ off the
+center. Consequently the metric in these coordinates is
+\[
+ \varphi^2 I+\left(\frac{k^2}{1-k^2\chi}+j\right)qq^{\mathsf T}.
+\]
+The first derivatives vanish at zero. The quadratic terms
+$-j(0)|q|^2I+(k^2+j(0))qq^{\mathsf T}$ give curvature $k^2+3j(0)$,
+in agreement with \eqref{pole}.
+\end{remark}
+
+\section{Diameter and convergence}\label{sec:limit}
+
+The two principal features of~\eqref{metric} are that its meridians
+all have the same length and that, outside a small neighborhood of
+$P$, the dependence on $\sigma$ disappears in the second angular
+coordinate. We now exploit both facts.
+
+\subsection{Distance from the poles}\label{sec:diameter}
+
+\begin{lemma}\label{lem:diameter}
+For every $a\in\Sigma_\sigma$ we have
+\[
+              d(P,a)=s(a),\qquad d(Q,a)=D-s(a).
+\]
+In particular, $d(P,Q)=\diam(\Sigma_\sigma,g)=D$.
+\end{lemma}
+
+\begin{proof}
+The meridian through $a$ gives the upper bounds. It has unit speed
+and is a straight radial segment in each of the two end charts.
+For the converse it suffices to see that $s$ is $1$-Lipschitz.
+Although $s$ is singular at the poles, $\cos(ks)$ is smooth there,
+being $\cos(k|z|)$ in the first chart and $-\cos(k|\widetilde z|)$
+in the second. For $0<\nu<1$ the functions
+\[
+                  s_\nu=k^{-1}\arccos((1-\nu)\cos(ks))
+\]
+are therefore smooth everywhere. On the open cylinder
+\[
+ |\nabla s_\nu|^2=
+ \frac{(1-\nu)^2\sin^2(ks)}{1-(1-\nu)^2\cos^2(ks)}\le1 .
+\]
+The estimate holds at the poles by continuity. Integration along
+curves gives the Lipschitz bound for $s_\nu$, and letting
+$\nu\to0$ gives the bound for $s$, since $0\le ks\le\pi$.
+
+For any two points the paths joining them along meridians by way
+of $P$ and by way of $Q$ have lengths adding up to $2D$. One of
+these lengths is at most $D$, and the poles are distance $D$ apart.
+\end{proof}
+
+In view of Lemmas~\ref{lem:annular-curvature}, \ref{lem:round-slices}
+and~\ref{lem:pole-curvature}, this proves the first assertion of
+Proposition~\ref{diameter}.
+
+\subsection{The limiting suspension}
+For the fixed finite family of paths, choose common $t_0,\alpha,T$
+as in Section~\ref{sec:constants}. Fix $0<c\le c_*$ as
+in~\eqref{eq:link-threshold}. Given any $k_i>1$ tending to one,
+use the same $\lambda_i=\lambda(c,k_i)$ from~\eqref{scale} for all
+paths. Then $\lambda_i\to0$. Denote the metrics by $g_i$, suppressing
+the angular path in the notation.
+
+For the general angular dimension $m$ we use the same notation
+$X_c$ as in Theorem~\ref{thm:stability}, where $m=6$.
+Let $X_c$ be the completion of $(0,\pi)\times S^m$ with the length
+metric of
+\[
+                    g_\infty=d\theta^2+c^2\sin^2\theta\,\rd .
+\]
+The difference of the $\theta$-coordinates is a lower bound for the
+distance, with equality on each meridian. Each latitude has intrinsic
+diameter $\pi c\sin\theta$. It follows that a single point is added
+at each end. Indeed the angles of a Cauchy sequence converge, and at
+an interior limiting angle compactness of the angular sphere gives
+a convergent subsequence. The same argument gives compactness of $X_c$.
+The two pole distances are $\theta$ and $\pi-\theta$, and the
+meridian argument of Lemma~\ref{lem:diameter} gives $\diam X_c=\pi$.
+This is the spherical suspension of $S^m(c)$. To see the usual
+distance formula directly, let $x,y$ be the two angular labels and put
+$\omega=c\,d_{\rd}(x,y)<\pi$. Project the angular factor by
+$z\mapsto c\,d_{\rd}(x,z)$, regarding its value as longitude on
+the unit two-sphere. This map, with colatitude unchanged, does not
+increase lengths, since its angular part is $1$-Lipschitz for
+$c^2\rd$. Indeed, along a smooth angular curve the longitude is
+absolutely continuous, with absolute derivative bounded almost
+everywhere by the speed in $c^2\rd$. Conversely, the spherical lune
+of width $\omega$ maps
+back along a minimizing angular segment from $x$ to $y$, preserving
+lengths. The shorter great circle arc between the projected points
+lies in this lune, which is the intersection of two hemispheres.
+For interior endpoints and $0<\omega<\pi$ it misses both poles,
+since its interior points are positive linear combinations of the
+two unit position vectors and their horizontal projections cannot
+cancel. For $\omega=0$ use the common meridian. Passing to the completion
+at either pole gives, in all cases,
+\[
+ \cos d_{X_c}=\cos\theta_1\cos\theta_2+
+       \sin\theta_1\sin\theta_2\cos\omega .
+\]
+
+For later comparison we may compute distances in $X_c$ by taking
+the infimum of the lengths of interior $C^1$ arcs together with
+the two numbers
+\[
+              \theta_1+\theta_2,\qquad 2\pi-\theta_1-\theta_2 .
+\]
+Indeed completion preserves the distances of interior points, and
+the triangle inequality allows us to include the two paths through
+the poles. For a pole endpoint the smaller of these two numbers
+gives the distance. A smooth reparametrization constant near the
+ends allows us to extend the arcs constantly to all real times.
+It also allows us to use $C^1$ arcs in place of piecewise smooth
+ones without changing the infimum.
+
+\begin{lemma}\label{lem:convergence}
+The correspondences given on the open cylinders by
+\[
+                (s,x)\longmapsto(\theta,y)=(k_i s,\sigma(x))
+\]
+and matching the respective poles have distortion tending uniformly
+to zero over the given finite family.
+\end{lemma}
+
+\begin{proof}
+Fix $0<\gamma<\pi/2$. On the band $\gamma\le\theta\le\pi-\gamma$
+we eventually have $\sin\theta/(k_i\lambda_i)>T$. In the coordinates
+$(\theta,y)$ the metric on the entire band is then
+\begin{equation}\label{eq:band}
+ g_i=k_i^{-2}d\theta^2+\frac{\sin^2\theta}{k_i^2}
+  \left[c+(1-c)\frac{\sqrt{k_i\lambda_i}}
+  {((k_i\lambda_i)^2+\sin^2\theta)^{1/4}}\right]^2\rd .
+\end{equation}
+The expression is independent of the angular path. The two scalar
+coefficients of $d\theta^2$ and $\rd$ converge uniformly on the band
+to $1$ and $c^2\sin^2\theta$, both bounded away from zero there.
+Given $\eps>0$, lengths of arcs contained in this band thus agree
+up to a factor $1+\eps$ in either direction for large $i$. For the
+two broken meridians joining the endpoints by way of a pole,
+Lemma~\ref{lem:diameter} gives the exact lengths
+\[
+       \frac{\theta_1+\theta_2}{k_i},\qquad
+       \frac{2\pi-\theta_1-\theta_2}{k_i}
+\]
+in the approximating metric. These are $1/k_i$ times the corresponding
+lengths in $X_c$, and $k_i\le1+\eps$ eventually.
+
+It remains to account for a possible shortcut through either omitted
+cap. Identify the two sets of points by the correspondence and denote
+either distance by $d$ and the other by $d'$. Choose a path from
+$x$ to $x'$ of length at most $d(x,x')+\delta$, $\delta>0$, in the
+first space, using the preceding description if it is $X_c$. The
+only case left is an arc which meets one of the omitted caps, say
+at $z$. If $P_*$ is the corresponding pole, $d(z,P_*)\le\gamma$, and
+\[
+ \begin{split}
+ d(x,P_*)+d(P_*,x')&\le d(x,z)+2d(z,P_*)+d(z,x')\\
+               &\le d(x,x')+\delta+2\gamma .
+ \end{split}
+\]
+Passing through the corresponding pole in the second space gives
+\[
+             d'(x,x')\le(1+\eps)\big(d(x,x')+\delta+2\gamma\big).
+\]
+This applies also when an endpoint belongs to a cap. Letting
+$\delta\to0$ and interchanging the distances, we obtain
+\[
+                |d-d'|\le\eps\pi+2(1+\eps)\gamma ,
+\]
+since both diameters are at most $\pi$. We may take $\gamma$ and
+$\eps$ arbitrarily small.
+\end{proof}
+
+It follows that $d_{\rm GH}((\Sigma_\sigma,g_i),X_c)\to0$ uniformly.
+Indeed, for a correspondence of distortion at most $2b$, $b>0$, one
+may join corresponding points by edges of length $b$. The distortion
+bound ensures that crossing over and back cannot shorten an internal
+distance. This gives Hausdorff distance at most $b$ in the resulting
+common metric space.
+
+\begin{proof}[Completion of the proof of Proposition~\ref{diameter}]
+For every $1<k\le2$, the band $\pi/4\le\theta\le\pi/2$ satisfies
+$\sin\theta\ge\sin(\pi/4)>k\lambda T$ by~\eqref{scale}.
+Thus the angular metric there is round in the $y$-coordinate.
+Its radius $R_k(\theta)$ in~\eqref{eq:band} satisfies
+\[
+ R_k(\theta)\ge c\sin\theta/k\ge c\sin(\pi/4)/2 .
+\]
+In the frame given by $\partial_\theta$ and a unit round angular
+frame the Gram matrix is diagonal with entries $k^{-2},R_k^2,\ldots,R_k^2$.
+Integration of $k^{-1}R_k^m\dd\theta\dd\vol_{\rd}$ over this band gives
+\begin{equation}\label{eq:band-volume}
+ \vol(\Sigma_\sigma,g)\ \ge\ v_m(c):=
+       \vol(S^m,\rd)\,\frac{\pi}{8}
+             \left(\frac{c\sin(\pi/4)}{2}\right)^m>0 .
+\end{equation}
+This bound is independent of $k$ in the indicated range and of the
+path. It tends to zero as $c\downarrow0$.
+
+The Hausdorff dimension of $X_c$ is $m+1$. Indeed its open cylinder
+is locally bi-Lipschitz to Euclidean space, also for the distance
+in the completion. To see this take concentric coordinate balls
+with compact closure in a larger chart. A path from the smaller
+ball leaving the larger one has length bounded below by a positive
+constant, by the lower metric bound in the chart. On shrinking the
+inner ball this exceeds the length of any straight segment in that
+ball. The usual Euclidean comparison now applies. A countable cover
+by such balls together with the two poles proves the assertion.
+\end{proof}
+
+\section{Smooth stability}\label{sec:stability}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stability}]
+Use the $28$ paths in the proof of Theorem~\ref{thm:diameter} to
+choose $c_*$ by~\eqref{eq:link-threshold}. For any fixed $0<c\le c_*$
+set $v(c)=v_6(c)$ as in~\eqref{eq:band-volume}. Now take any sequence
+of diameters as in the theorem and put $k_i=\pi/D_i$. The metrics of
+Proposition~\ref{diameter} have the required curvature and diameter.
+Since $1<k_i<2$, their volumes are at least $v(c)$ for every $i$ and
+every marking. Lemma~\ref{lem:convergence} gives convergence to $X_c$
+uniformly over the markings. By closure of the Alexandrov lower curvature
+bound under Gromov--Hausdorff convergence~\cite[\S8.5]{BGP}, $X_c$ has
+curvature at least one. Its dimension and diameter were computed
+in Section~\ref{sec:limit}.
+
+The complement of the two suspension points is a smooth Riemannian
+manifold. At either suspension point rescale distances by $1/r$
+and put $\theta=rt$, measuring the angle from that point. The rescaled
+metric is
+\[
+                dt^2+c^2\left(\frac{\sin(rt)}r\right)^2\rd .
+\]
+On bounded $t$-intervals the quotient $\sin(rt)/(rt)$ tends uniformly
+to one, with value one at zero. These estimates extend across the
+common vertex in the completions. For points with $t\le R_0$ it suffices
+to compare paths in $t\le3R_0$, since a path leaving that ball is longer
+than the one through the vertex. The tangent cone is therefore the
+Euclidean cone on $S^6(c)$. Its space of directions has diameter
+$c\pi<\pi/4$, so the cone is not Euclidean. Both points are singular.
+\end{proof}
+
+We finish by locating the part of the metric that depends on the
+attaching map. With $P_{i,j}$ the first pole in the
+$j$-th double, put
+\[
+                r_i=\frac{\arcsin(k_i\lambda_i T)}{k_i}.
+\]
+Then $r_i\to0$, and by Lemma~\ref{lem:diameter} the complement of
+$B(P_{i,j},r_i)$ is precisely $s\ge r_i$. In the coordinate
+$y=\sigma_0^j(x)$ these complements, with their induced Riemannian
+metrics, are all isometric for fixed $i$, up to and including the
+opposite pole. The different smooth structures arise in extending
+the parametrizations across the missing balls. By~\eqref{pole}
+the curvatures at the poles tend to infinity.
+
+In particular, even alternating the identity and the generator
+gives a sequence for which the diffeomorphism type never stabilizes.
+All its members and the limit are homeomorphic to $S^7$.
+
+\appendix
+
+\section{Local expressions for the metrics}\label{app:signs}
+We give some coordinate details relating the preceding computations to the accompanying symbolic and formal calculations. At a point of the cap write
+$A_i=A_u(\partial_i)$. Change the local section by a smooth gauge with value one and
+prescribed first derivative $-A_u$ at that point, for example the exponential of the
+corresponding linear map in centered coordinates. Then $A_u=0$ at the point.
+Under a change of section by $q$, the representatives of both the curvature
+and its covariant derivative transform by $\Ad_{q^{-1}}$. This follows by
+substituting $q^{-1}A_u q+q^{-1}dq$ into the two formulas of
+Section~\ref{sec:cap-curvature}. The adjoint action preserves $Q$ and the
+bracket, so the comparison of the curvature tensors is independent of the
+section. Use graph coordinates on the base centered at this point. A constant right
+translation, which is an isometry, moves the chosen fiber point to $1$.
+With $v=(\sqrt{1-|z|^2},z)$ on the group, set $B_a=\partial_a v\,v^{-1}$. At the center
+$B_a=e_a$ and $\partial_b B_a=e_b\times e_a$. The metric blocks are
+\[
+ G_{ij}=g_{ij}+r^2\langle A_i,A_j\rangle,\qquad
+ G_{ia}=r^2\langle A_i,B_a\rangle,\qquad G_{ab}=r^2 (g_3)_{ab}.
+\]
+The round graph metric is $I+xx^{\mathsf T}/(1-|x|^2)$. At the center $\nabla^{\rm ad}\Omega$ uses just
+second partials of $A_u$ since $A_u$ and the base Christoffels vanish. The script evaluates
+the coordinate curvature using the first and second metric derivatives, with one division by
+$r$ per vertical slot. Independent variables encode the derivatives of $r,A_u$ up to order
+two subject to symmetry of partials. All $\binom92^2=1296$ ordered pairs of increasing index
+pairs agree exactly with the frame calculation. This check starts from the specified metric
+derivatives. A separate calculation tests the same identities on $128$
+reproducible samples with nonzero connection forms. These finite tests
+supplement the symbolic comparison in the chosen gauge.
+
+\subsection{The frames and their brackets}\label{app:coordinates}
+
+At a unit point $x$ take a linear isometry $i$ from Euclidean space
+onto $x^\perp$. In the chart $\chi(p)=\sqrt{1-|p|^2}\,x+ip$ put
+\[
+ d=1+\sqrt{1-|p|^2},\qquad e_y(p)=y-d^{-1}\langle p,y\rangle p .
+\]
+Differentiating gives $d\chi_p(e_y)=iy-d^{-1}\langle p,y\rangle (x+\chi(p))$. Taking
+pairings shows that these fields are orthonormal when their labels form an orthonormal
+basis. Differentiating $e_y$ and subtracting in the two orders gives
+\[
+ [e_y,e_z]=e_{(\langle p,y\rangle z-\langle p,z\rangle y)/d}.
+\]
+The derivatives of $d$ cancel since their coefficients are symmetric in $y,z$. Thus the
+bracket vanishes at zero and its derivative in direction $a$ is $(\langle a,y\rangle
+z-\langle a,z\rangle y)/2$. In particular the base frame is normal there.
+
+For an orthonormal moving frame $E_i$ write $C_{ij}^l=\langle[E_i,E_j],E_l\rangle$ and
+$G_{ij}^l=\langle\nabla_{E_i}E_j,E_l\rangle$. Then
+\begin{align*}
+ 2G_{ij}^l &= C_{ij}^l-C_{jl}^i+C_{li}^j,\\
+ T_{ijkl}&=E_i G_{jk}^l-E_j G_{ik}^l+
+ G_{jk}^aG_{ia}^l-G_{ik}^aG_{ja}^l-C_{ij}^aG_{ak}^l .
+\end{align*}
+The first identity holds on a neighborhood. Its derivative therefore uses the derivatives of
+the bracket pairings, including movement of the frame vectors. The second follows by
+applying the product rule twice. With the lifted fields of Section~\ref{sec:cap-curvature}
+this explains precisely which derivatives of the connection and of the base frame occur in
+the calculation.
+
+In the product region at $s=s_*$, take angular graph coordinates scaled to physical length
+at $s_*$. Setting $F_*=F(s_*)$ gives angular block
+\[
+ \frac{F(s)^2}{F_*^2}\left(I+\frac{pp^{\mathsf T}}{F_*^2-|p|^2}\right).
+\]
+The same formula with $r$ gives the other block. At the center these coordinate vectors together with the radial vector
+form the orthonormal basis used in Section~\ref{sec:product}.
+
+\subsection{The ambient expression for the marked base}
+
+On the unit sphere put $v=N-\langle x,N\rangle x$, $H=1+\langle x,N\rangle$, and $q=|v|/H$
+away from $S$. With $\theta=\phi(\rho)$,
+\[
+ q=\cot(\theta/2),\qquad \theta=\pi-2\arctan q,
+ \qquad |v|=\sin\theta .
+\]
+On the regular part let $l=1/\phi'(\rho)$, $b=F(L-\rho)/\sin\theta$ and
+\[
+ W=bI+(l-b)\frac{vv^{\mathsf T}}{\sin^2\theta} .
+\]
+On tangent vectors $\langle WX,WY\rangle$ is the base metric of
+Section~\ref{sec:submersions}. In fact $v$ is the meridian direction up to length, and
+vectors orthogonal to it in the tangent space are the angular directions. The interpolation
+in the proof of Lemma~\ref{lem:round-return} is precisely the squared metric of $(1-u)W+uI$.
+
+Near $S$ the operator is the identity. Near $N$ the slope $\phi'$ is constant and
+$F(L-\rho)=F(2\arctan q/\phi'(L))$ is odd in $q$. Thus $b$ is even analytic with $b(0)=l$.
+The coefficient of $vv^{\mathsf T}$ is smooth there, since $\sin\theta=2q/(1+q^2)$ and $l-b$
+vanishes to order at least two. The expression for $r$ is even at the same end. To extend
+the coefficients to an ambient neighborhood use $x/|x|$ as argument. In the cometric
+construction $K$ always takes values in $x^\perp$. Thus any ambient lift of a tangent vector
+under $(I+KA_u)X-KZ$ automatically has $X\in x^\perp$. Minimizing the squared norm of the
+lift gives exactly the same tangent metric in the ambient and the intrinsic descriptions.
+
+\smallskip
+\noindent\emph{Joining ambient representatives.}
+Equalities of endpoint metrics need only hold on tangent vectors. Before a join, replace an
+ambient extension $H_x(X,Y)$ by $H_x(P_xX,P_xY)$ with $P_x$ orthogonal projection onto the
+hyperplane perpendicular to $x/|x|$, evaluating the coefficients at $x/|x|$. Matching
+tangent forms now give identical ambient expressions on the collar. Smoothness and curvature
+on the sphere are unaffected. The normal derivatives of the original representatives may therefore be arbitrary.
+
+\subsection{The quotient at a pole}
+
+Use the inward chart $z=t y$ of Section~\ref{sec:round-return} with base angular profile $f$
+and positive fiber radius $\widehat r(t)$. The action on these coordinates is linear orthogonal.
+Denote its infinitesimal map by $K_z$ and define $\Lambda(z,X)$ by
+\[
+ \langle \Lambda(z,X),a\rangle_Q=\langle K_z a,X\rangle .
+\]
+It is alternating in $z,X$. Let $B$ be the Cartesian base matrix. At zero connection the
+quotient cometric is $B^{-1}+\mu K_zK_z^*$ with $\mu=\widehat r(|z|)^{-2}$. Since $B=I+O(|z|^2)$ and
+$K_z$ is linear in $z$, inversion gives
+\[
+ k_z(X,Y)=B_z(X,Y)-\mu(0)\langle \Lambda(z,X),\Lambda(z,Y)\rangle+O(|z|^3).
+\]
+There is no first-order term. In coordinates with vanishing first derivatives of the metric
+the curvature numerator is
+\[
+ \partial_X\partial_Y k(X,Y)
+ -\tfrac12\partial_X^2 k(Y,Y)-\tfrac12\partial_Y^2 k(X,X).
+\]
+Each of the three terms contributes $\mu(0)|\Lambda(X,Y)|^2$ beyond the base value. This gives,
+for arbitrary $X,Y$ at the center,
+\[
+ -f'''(0)\big(|X|^2|Y|^2-\langle X,Y\rangle^2\big)
+                     +3\mu(0)|\Lambda(X,Y)|^2 .
+\]
+The correction is nonnegative. For $\mu(0)>0$ it vanishes precisely
+when $\Lambda(X,Y)=0$, or equivalently when $[X_1,Y_1]+[X_2,Y_2]=0$ in
+the two imaginary quaternion coordinates. In the limit $\mu=0$
+of \eqref{erase} it vanishes on every plane.
+
+\begin{remark}
+The path of Proposition~\ref{path} passes through a metric with
+indefinite curvature operator. At the south pole of $k_0$, put
+$e_1=(i,0)$, $e_2=(j,0)$, $f_1=(0,i)$ and $f_2=(0,j)$ in
+$\imH\oplus\imH$. Write $\omega_a=e_a\wedge f_a$ for $a=1,2$.
+The sectional formula gives $\Bcal(\omega_a,\omega_a)=1$ since
+$\Lambda(e_a,f_a)=0$. To compute the off-diagonal entry, write
+$k_{XY}=k_z(X,Y)$ and $\partial_{XY}=\partial_X\partial_Y$.
+At the center,
+\[
+ 2\Bcal(\omega_1,\omega_2)
+ =\partial_{e_1 f_2}k_{f_1 e_2}
+   +\partial_{f_1 e_2}k_{e_1 f_2}
+   -\partial_{e_1 e_2}k_{f_1 f_2}
+   -\partial_{f_1 f_2}k_{e_1 e_2}.
+\]
+The round base contributes zero. Since
+$\Lambda(e_1,e_2)=\Lambda(f_1,f_2)=[i,j]$ and $\Lambda(e_a,f_b)=0$, the quadratic
+correction contributes $4\mu(0)$ to each of the first two terms
+and zero to the others. Thus for $\omega=(\omega_1-\omega_2)/\sqrt2$,
+\[
+ \Bcal(\omega,\omega)=1-4/r(S)^2<0,
+\]
+where $r(S)^2=\eps e^{\eps A}\le4\eps/3$ by \eqref{small}.
+\end{remark}
+
+\subsection{Curvature on the changing annulus}
+For the dimension-seven double, the second symbolic calculation starts with the metric block
+$ds^2+G_{ij}(s,x)\,dx^idx^j$. At a point use coordinates normal for the angular slice. The
+time derivatives of $G$, mixed space-time derivatives and second spatial derivatives are
+retained. The coordinate curvature calculation checks all $21^2$ entries against
+Section~\ref{sec:planes} and verifies the tilted cross term. A separate identity checks all
+$36$ entries of \eqref{riccati}. The scripts use exact symbolic expressions. Their outputs
+are independent of the Lean derivations.
+
+\section{The formal verification}\label{app:formal}
+
+The repository~\cite{Pro} contains the Lean proofs, an offline
+guide and the independent symbolic checks from Appendix~\ref{app:signs}.
+It uses Lean 4.24.0 and Mathlib tag \texttt{v4.24.0}
+(commit \texttt{f897ebcf}). The principal theorem names below have
+prefix \texttt{Diameter.Paper}. Under \texttt{Diameter}, the
+definition \texttt{Angular} belongs to \texttt{MarkedDouble}, and
+\texttt{Positive} and \texttt{AllIndependent} to \texttt{AngularProof}.
+The historical prefix \texttt{Referee} labels supplementary checks
+in the project and carries no implication of external review.
+
+\subsection{The marking and the metric}
+Consider first the map \texttt{dpr} of
+\texttt{OriginalMark.lean}. On the unit sphere in $\imH\oplus\Hh$
+it agrees with $\sigma_0$ of Section~\ref{sec:marking} by
+\texttt{original\_formula}. The theorem \texttt{original\_path}
+gives the family in Proposition~\ref{path} for this map. For the representative
+supported in the southern cap the corresponding assertion is
+\texttt{proposition\_one} in \texttt{PaperTheorem.lean}.
+
+An angular metric in the formalization is given by an ambient
+bilinear form restricted to the tangent hyperplane. The data
+\texttt{Angular} include a smooth family of such forms with prescribed
+end values. Given a smooth family on the sphere, first reparametrize
+and extend it constantly as in Section~\ref{sec:constants}. Near the
+unit sphere evaluate the tensor at $x/|x|$ on the orthogonal
+projections of the two vectors to $x^\perp$. A smooth radial cutoff
+equal to one near $|x|=1$ and supported in $1/2<|x|<2$ permits extension
+by zero to the ambient space. Smoothness is required only near the sphere, and symmetry
+and positive definiteness only on tangent vectors. The curvature test on a slice uses
+orthographic coordinates in an orthonormal frame. Positivity is a
+hypothesis of \texttt{proposition\_two} and a conclusion in
+\texttt{original\_path}.
+
+On the double of Section~\ref{sec:double} the two disk charts determine
+a smooth structure and the metric is a smooth Riemannian metric on
+the tangent bundle. In coordinates, writing $G$ for its matrix,
+the calculation for constant fields uses
+\[
+ \begin{aligned}
+ 2G(\Gamma(X,Y),Z)&=\partial_XG(Y,Z)+\partial_YG(X,Z)-\partial_ZG(X,Y),\\
+ R(X,Y)Y&=\partial_X\Gamma(Y,Y)-\partial_Y\Gamma(X,Y)\\
+        &\quad+\Gamma(X,\Gamma(Y,Y))-\Gamma(Y,\Gamma(X,Y)).
+ \end{aligned}
+\]
+For every independent pair at every point,
+\texttt{AllIndependent} requires the quotient of $G(R(X,Y)Y,X)$
+by the positive $G$-Gram determinant to exceed one. The theorem \texttt{ExplicitDisk.intrinsic} identifies
+the distance used for the diameter with the length distance of this
+metric. In particular \texttt{original\_diameter} gives the metric
+of diameter $2\pi/3$ for $\sigma_0$. More generally,
+\texttt{original\_powers} in \texttt{CompletePaper.lean} provides
+the metric of diameter $\pi/k$ for every $k>1$ and every nonnegative
+power of $\sigma_0$.
+
+\subsection{The choice of radius and convergence}
+For a finite family of positive angular paths,
+\texttt{simultaneous\_small\_links} in \texttt{RefereeAssembly.lean}
+chooses $t_0,\alpha$ before $c$ and $k$. The definition
+\texttt{linkBound} is $f(t_0)/(4T)$. The check in
+\texttt{Review.lean} gives its exponential expression
+in~\eqref{eq:link-threshold}.
+For every $0<c\le c_*$ and $k>1$ the scale can be taken arbitrarily
+small, simultaneously for all paths. The theorem
+\texttt{finite\_small\_links} makes one choice for each $k$ with
+$\lambda<k-1$ to guarantee convergence. In~\eqref{scale} the
+dependence of $M$ on $k$ already guarantees this limit.
+
+For the $28$ powers, \texttt{prescription\_small\_links} fixes the
+paths and threshold, then for each admissible $c$ supplies a positive
+lower bound for seven-dimensional Hausdorff measure before the
+sequence of diameters is given. The band comparison in \texttt{RefereeBand.lean}
+allows $1<k\le2$. The measure estimate holds at every index and for
+every marking. Each of these measures is finite. The Riemannian volume bound~\eqref{eq:band-volume}
+is proved separately by integration.
+
+The limit has diameter $\pi$, Hausdorff dimension seven and finite
+positive seven-dimensional Hausdorff measure. Convergence is uniform
+in the marking, so one can also vary the power at every index.
+The distance is the infimum of the costs of arcs and the two routes
+through the poles described in Section~\ref{sec:limit}. For the same
+$c$ the underlying set and distance are definitionally the same.
+Thus the identity map is the isometry used by
+\texttt{referee\_same\_limit}. The identification of this metric
+with the spherical suspension and the analysis of its curvature and
+singularities are made in Sections~\ref{sec:limit} and~\ref{sec:stability}.
+
+\subsection{The topological input}
+The distinction between the marked double and its diffeomorphism
+type is particularly important here. Denote by $W$ the double of
+two unit disks with attaching map $\sigma_0$. The theorems
+\texttt{original\_at\_seam} and \texttt{original\_on\_collar} in
+\texttt{SuspensionAttaching.lean} identify the boundary relation and
+the transition $(r,x)\mapsto(2-r,\sigma_0(x))$ in the collars.
+Rescaling gives a diffeomorphism to the double of diameter $2\pi/3$.
+Thus the differentiable diameter sphere assertion in dimension seven,
+even restricted to $\Sec>1$ and manifolds homeomorphic to $S^7$,
+would imply a
+diffeomorphism $W\to S^7$. This implication is proved in
+\texttt{SuspensionStatement.lean}.
+
+The assertion that no such diffeomorphism exists is called
+\texttt{ExoticDPR}. It is a hypothesis of the formal implication
+giving the counterexample. Dur\'an's construction~\cite{Du}, the identification of the generator
+and the classification of its powers~\cite{DPR,KM} supply the external
+topology used here, including the count of fifteen unoriented types.
+The formal statements are existential. For example, the zeroth
+power in \texttt{PaperPowers.lean} uses a path followed by its reverse.
+The constant path used here has the same prescribed ends.
+
+\subsection{The two applications}
+For the generator, \texttt{refereed\_generator} applies
+Proposition~\ref{diameter} to the path for $\sigma_0$ for any
+$0<D<\pi$. In the same file the earlier result for a single radius,
+\texttt{refereed\_prescription}, follows by taking $c=c_*$.
+
+For the identity double with meridian length $\pi$ the diffeomorphism
+to the standard sphere is given in polar coordinates by
+$(s,x)\mapsto(\cos s,\sin s\,x)$. Its smooth inverse, including at
+the poles, is checked in \texttt{RefereeIdentity.lean}. The theorem
+\texttt{both\_of\_exoticDPR} in \texttt{RefereeConclusion.lean} uses
+the single hypothesis \texttt{ExoticDPR} for both the diameter
+counterexample and the failure of eventual diffeomorphism for the
+alternating sequence. The same file proves
+\texttt{instability\_small\_links\_of\_exoticDPR} for every
+$0<c\le c_*$ and every admissible sequence of diameters under this
+one hypothesis. This argument needs no classification of the other
+powers.
+
+\begin{thebibliography}{DPR}
+
+\bibitem[BGP]{BGP}
+Yu.~Burago, M.~Gromov and G.~Perel'man,
+\emph{A.~D. Alexandrov spaces with curvature bounded below},
+Russian Math. Surveys \textbf{47} (1992), no.~2, 1--58.
+
+\bibitem[Ch]{Ch}
+S.-Y.~Cheng, \emph{Eigenvalue comparison theorems and its geometric applications},
+Math. Z. \textbf{143} (1975), 289--297.
+
+\bibitem[Du]{Du}
+C.~E.~Dur\'an, \emph{Pointed Wiedersehen metrics on exotic spheres
+and diffeomorphisms of $S^6$},
+\href{https://doi.org/10.1023/A:1013163427655}{Geom. Dedicata
+\textbf{88} (2001), 199--210}.
+
+\bibitem[DPR]{DPR}
+C.~Dur\'an, T.~P\"uttmann and A.~Rigas,
+\emph{An infinite family of Gromoll--Meyer spheres},
+\href{https://doi.org/10.1007/s00013-010-0161-x}{Arch. Math. (Basel)
+\textbf{95} (2010), 269--282}. Preprint, \arxiv{math/0610349}.
+
+\bibitem[FLZ]{FLZ}
+F.~Fang, K.~Liu and L.~Zhang,
+\emph{Infinitely many components of moduli spaces of positively curved metrics on
+homotopy spheres}, preprint, \arxiv{2612.12971}.
+
+\bibitem[Gr]{Gr}
+K.~Grove, \emph{Developments around positive sectional curvature},
+\href{https://doi.org/10.4310/SDG.2008.v13.n1.a4}{Surv. Differ. Geom.
+\textbf{13}, Int. Press, Somerville, MA, 2009, 117--133}. \arxiv{0902.4419}.
+
+\bibitem[GrP]{GrP}
+K.~Grove, \emph{A panoramic glimpse of manifolds with sectional
+curvature bounded from below}, Algebra i Analiz \textbf{29} (2017),
+no.~1, 7--48. Also in \href{https://doi.org/10.1090/spmj/1479}{St.~Petersburg
+Math.~J. \textbf{29} (2018), 3--31}.
+
+\bibitem[GS]{GS}
+K.~Grove and K.~Shiohama,
+\href{https://annals.math.princeton.edu/1977/106-1/p10}{\emph{A generalized sphere theorem}},
+Ann. of Math. (2) \textbf{106} (1977), 201--211.
+
+\bibitem[GW]{GW}
+K.~Grove and F.~Wilhelm,
+\emph{Metric constraints on exotic spheres via Alexandrov geometry},
+\href{https://doi.org/10.1515/crll.1997.487.201}{J. Reine Angew. Math.
+\textbf{487} (1997), 201--217}.
+
+\bibitem[GZ]{GZ}
+K.~Grove and W.~Ziller, \emph{Curvature and symmetry of Milnor spheres},
+Ann. of Math. (2) \textbf{152} (2000), 331--367.
+
+\bibitem[HLY]{HLY}
+Y.-H.~He, Z.~Liu and S.-T.~Yau, \emph{Positive sectional curvature on all
+smooth $7$-spheres}, preprint, \arxiv{2609.29426}.
+
+\bibitem[Ka]{Ka}
+V.~Kapovitch, \emph{Perelman's stability theorem},
+Surv. Differ. Geom. \textbf{11}, Int. Press, Somerville, MA,
+2007, 103--136. \arxiv{math/0703002}.
+
+\bibitem[KM]{KM}
+M.~A.~Kervaire and J.~W.~Milnor,
+\href{https://doi.org/10.2307/1970128}{\emph{Groups of homotopy spheres.~I}},
+Ann. of Math. (2) \textbf{77} (1963), 504--537.
+
+\bibitem[LLY]{LLY}
+K.~Liu, Z.~Liu and S.-T.~Yau, \emph{Strongly positively curved homotopy spheres
+from quaternionic gluing}, preprint, \arxiv{2612.01142}.
+
+\bibitem[Pro]{Pro}
+C.~Pro, \emph{Almost maximal diameter and smooth stability in dimension seven
+--- Lean formalization}, GitHub, 2026,
+\href{https://github.com/curtispro/smooth-diameter-sphere-theorem/tree/0cbcd88f51f00913a33941e393722eff788f5fed}{commit~\texttt{0cbcd88f51f0}}.\newline
+\url{https://github.com/curtispro/smooth-diameter-sphere-theorem}.
+
+\bibitem[PW]{PW}
+C.~Pro and F.~Wilhelm, \emph{Diffeomorphism stability and codimension three},
+\href{https://doi.org/10.1007/s12220-021-00673-6}{J. Geom. Anal.
+\textbf{31} (2021), 11061--11113}. \arxiv{1606.01828}.
+
+\bibitem[Wi]{Wi}
+B.~Wilking, \emph{Nonnegatively and positively curved manifolds},
+\href{https://doi.org/10.4310/SDG.2006.v11.n1.a3}{Surv. Differ. Geom.
+\textbf{11}, Int. Press, Somerville, MA, 2007, 25--62}. \arxiv{0707.3091}.
+
+\end{thebibliography}
+\end{document}
